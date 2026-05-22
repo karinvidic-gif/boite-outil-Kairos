@@ -1,0 +1,3193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos — Portail d'intégration associé</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --k-orange: #E8541A;
+  --k-orange-light: #F4895F;
+  --k-dark: #111318;
+  --k-darker: #0A0C10;
+  --k-mid: #1C2029;
+  --k-surface: #252931;
+  --k-border: rgba(255,255,255,0.08);
+  --k-border-hover: rgba(232,84,26,0.35);
+  --k-text: #F0EDE8;
+  --k-muted: #8C8A85;
+  --k-muted2: #5C5A57;
+  --k-success: #2ECC71;
+  --k-success-bg: rgba(46,204,113,0.1);
+  --k-warning: #F39C12;
+  --k-warning-bg: rgba(243,156,18,0.1);
+  --k-info: #3498DB;
+  --k-info-bg: rgba(52,152,219,0.1);
+  --font-display: 'Fraunces', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--k-darker);
+  color: var(--k-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--k-dark);
+  border-bottom: 1px solid var(--k-border);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--k-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo span { color: var(--k-orange); }
+.logo-dot {
+  width: 8px; height: 8px;
+  background: var(--k-orange);
+  border-radius: 50%;
+  display: inline-block;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-badge {
+  font-size: 11px;
+  color: var(--k-muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border: 1px solid var(--k-border);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.header-contact {
+  font-size: 12px;
+  color: var(--k-muted);
+  text-decoration: none;
+  transition: color .15s;
+}
+.header-contact:hover { color: var(--k-orange); }
+
+/* ── LAYOUT ── */
+.app {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  min-height: calc(100vh - 60px);
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  background: var(--k-dark);
+  border-right: 1px solid var(--k-border);
+  padding: 1.5rem 0;
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+.sidebar-section-label {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--k-muted2);
+  padding: 0 1.25rem;
+  margin-bottom: .5rem;
+  margin-top: 1.25rem;
+}
+.sidebar-section-label:first-child { margin-top: 0; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: .55rem 1.25rem;
+  cursor: pointer;
+  transition: all .15s;
+  border-left: 2px solid transparent;
+  font-size: 13.5px;
+  color: var(--k-muted);
+  position: relative;
+}
+.nav-item:hover {
+  color: var(--k-text);
+  background: rgba(255,255,255,0.03);
+}
+.nav-item.active {
+  color: var(--k-text);
+  border-left-color: var(--k-orange);
+  background: rgba(232,84,26,0.08);
+}
+.nav-icon {
+  font-size: 15px;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.nav-check {
+  margin-left: auto;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--k-muted2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  transition: all .2s;
+  flex-shrink: 0;
+}
+.nav-check.done {
+  background: var(--k-success);
+  border-color: var(--k-success);
+  color: #fff;
+}
+
+/* Progress bar in sidebar */
+.progress-block {
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--k-border);
+}
+.progress-label {
+  font-size: 11px;
+  color: var(--k-muted);
+  margin-bottom: .5rem;
+  display: flex;
+  justify-content: space-between;
+}
+.progress-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--k-orange);
+  border-radius: 2px;
+  transition: width .4s ease;
+}
+
+/* ── MAIN CONTENT ── */
+.main {
+  padding: 2.5rem 3rem;
+  max-width: 920px;
+}
+
+/* ── SECTION ── */
+.section { display: none; }
+.section.active { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--k-border);
+}
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--k-orange);
+  margin-bottom: .5rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--k-text);
+  margin-bottom: .5rem;
+}
+.section-subtitle {
+  font-size: 14px;
+  color: var(--k-muted);
+  line-height: 1.6;
+}
+
+/* ── CARDS ── */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+.card {
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  transition: border-color .15s;
+}
+.card:hover { border-color: var(--k-border-hover); }
+.card-link { cursor: pointer; }
+.card-link:hover { border-color: var(--k-border-hover); background: rgba(232,84,26,0.05); }
+.card-link:hover .card-arrow { color: var(--k-orange); transform: translateX(3px); }
+.card-arrow { color: var(--k-muted2); font-size: 12px; margin-left: 4px; display: inline-block; transition: all .15s; }
+.card-icon { font-size: 1.4rem; margin-bottom: .6rem; }
+.card-title { font-size: 13.5px; font-weight: 500; margin-bottom: .35rem; }
+.card-desc { font-size: 12.5px; color: var(--k-muted); line-height: 1.55; }
+
+/* ── HIGHLIGHT BOX ── */
+.highlight {
+  background: rgba(232,84,26,0.08);
+  border: 1px solid rgba(232,84,26,0.25);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--k-text);
+}
+.highlight strong { color: var(--k-orange); font-weight: 500; }
+
+.highlight-info {
+  background: var(--k-info-bg);
+  border: 1px solid rgba(52,152,219,0.25);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--k-text);
+}
+.highlight-info strong { color: var(--k-info); font-weight: 500; }
+
+.highlight-success {
+  background: var(--k-success-bg);
+  border: 1px solid rgba(46,204,113,0.25);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--k-text);
+}
+.highlight-success strong { color: var(--k-success); font-weight: 500; }
+
+/* ── CHECKLIST ── */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: .75rem 1rem;
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.check-item:hover { border-color: var(--k-border-hover); }
+.check-item.checked {
+  background: var(--k-success-bg);
+  border-color: rgba(46,204,113,0.25);
+}
+.check-box {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--k-muted2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all .2s;
+}
+.check-item.checked .check-box {
+  background: var(--k-success);
+  border-color: var(--k-success);
+  color: #fff;
+}
+.check-text { flex: 1; }
+.check-label { font-size: 13.5px; font-weight: 400; line-height: 1.4; }
+.check-item.checked .check-label { color: var(--k-muted); text-decoration: line-through; }
+.check-detail { font-size: 12px; color: var(--k-muted); margin-top: 2px; line-height: 1.45; }
+.check-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.06);
+  color: var(--k-muted);
+  white-space: nowrap;
+  margin-top: 3px;
+  display: inline-block;
+}
+
+/* ── PHASE STEPPER ── */
+.phase-stepper {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2rem;
+  border: 1px solid var(--k-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.phase-step {
+  flex: 1;
+  padding: .8rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  border-right: 1px solid var(--k-border);
+  transition: all .15s;
+  font-size: 12.5px;
+  color: var(--k-muted);
+}
+.phase-step:last-child { border-right: none; }
+.phase-step:hover { background: rgba(255,255,255,0.03); color: var(--k-text); }
+.phase-step.active-phase { background: rgba(232,84,26,0.1); color: var(--k-orange); }
+.phase-step .step-num { font-size: 10px; display: block; margin-bottom: 2px; color: var(--k-muted2); }
+
+/* ── PITCH GENERATOR ── */
+.pitch-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 1.25rem; }
+.field-group label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--k-muted);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.field-group input,
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: 8px;
+  padding: .6rem .85rem;
+  color: var(--k-text);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  transition: border-color .15s;
+  outline: none;
+}
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus { border-color: rgba(232,84,26,0.5); }
+.field-group textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+.field-group select option { background: var(--k-surface); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.btn-primary {
+  background: var(--k-orange);
+  color: #fff;
+  border: none;
+  padding: .7rem 1.5rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { background: var(--k-orange-light); transform: translateY(-1px); }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--k-muted);
+  border: 1px solid var(--k-border);
+  padding: .6rem 1.2rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-ghost:hover { border-color: var(--k-border-hover); color: var(--k-text); }
+
+.btn-secondary {
+  background: var(--k-surface);
+  color: var(--k-text);
+  border: 1px solid var(--k-border);
+  padding: .7rem 1.5rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-secondary:hover { border-color: var(--k-border-hover); transform: translateY(-1px); }
+
+.result-box {
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-top: 1rem;
+  display: none;
+}
+.result-box.visible { display: block; animation: fadeIn .25s ease; }
+.result-label {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--k-orange);
+  margin-bottom: .75rem;
+}
+.result-content {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--k-text);
+  white-space: pre-wrap;
+}
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 1.5rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 0;
+  width: 1px;
+  background: var(--k-border);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+.timeline-dot {
+  position: absolute;
+  left: -1.5rem;
+  top: 4px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--k-orange);
+  transform: translateX(-4.5px);
+}
+.timeline-day {
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--k-orange);
+  margin-bottom: .3rem;
+}
+.timeline-title { font-size: 14px; font-weight: 500; margin-bottom: .35rem; }
+.timeline-body { font-size: 13px; color: var(--k-muted); line-height: 1.6; }
+
+/* ── ADN CARDS ── */
+.adn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+.adn-card {
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: 10px;
+  padding: 1.1rem;
+  text-align: center;
+}
+.adn-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--k-orange);
+  line-height: 1;
+  margin-bottom: .35rem;
+}
+.adn-label { font-size: 12px; color: var(--k-muted); line-height: 1.45; }
+
+/* ── MENTOR ── */
+.mentor-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.mentor-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(232,84,26,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--k-orange);
+  flex-shrink: 0;
+}
+.mentor-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+.mentor-role { font-size: 12px; color: var(--k-muted); }
+
+/* ── FUNCTIONS GRID ── */
+.func-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1.5rem; }
+.func-chip {
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: 8px;
+  padding: .6rem .9rem;
+  font-size: 12.5px;
+  color: var(--k-text);
+  text-align: center;
+  transition: border-color .15s;
+}
+.func-chip:hover { border-color: var(--k-border-hover); }
+
+/* ── LOADING ── */
+.loading-dots span {
+  display: inline-block;
+  width: 5px; height: 5px;
+  background: var(--k-orange);
+  border-radius: 50%;
+  animation: bounce .9s infinite;
+  margin-right: 4px;
+}
+.loading-dots span:nth-child(2) { animation-delay: .15s; }
+.loading-dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+
+/* ── OBJECTIONS ── */
+.objection-item {
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.objection-q {
+  padding: .85rem 1.1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  transition: background .15s;
+}
+.objection-q:hover { background: rgba(255,255,255,0.03); }
+.objection-arrow { color: var(--k-muted); transition: transform .2s; font-size: 11px; }
+.objection-item.open .objection-arrow { transform: rotate(90deg); }
+.objection-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease;
+  font-size: 13px;
+  color: var(--k-muted);
+  line-height: 1.65;
+}
+.objection-item.open .objection-a { max-height: 400px; }
+.objection-a-inner {
+  padding: 0 1.1rem 1rem;
+  border-top: 1px solid var(--k-border);
+}
+.obj-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: rgba(232,84,26,0.12);
+  color: var(--k-orange);
+  margin-bottom: .5rem;
+  margin-top: .75rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* ── COPY BTN ── */
+.copy-btn {
+  font-size: 11px;
+  color: var(--k-muted);
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--k-border);
+  background: transparent;
+  font-family: var(--font-body);
+  transition: all .15s;
+  margin-top: .5rem;
+  display: inline-block;
+}
+.copy-btn:hover { color: var(--k-text); border-color: var(--k-border-hover); }
+
+/* ── BADGE RSE ── */
+.badge-rse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(46,204,113,0.12);
+  color: var(--k-success);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+/* ── SECTION SUBTITLE H3 ── */
+.sub-heading {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 1.25rem 0 .75rem;
+  color: var(--k-muted);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 780px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--k-border); padding: 1rem 0; }
+  .main { padding: 1.5rem 1.25rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .adn-grid { grid-template-columns: repeat(2, 1fr); }
+  .func-grid { grid-template-columns: repeat(2, 1fr); }
+  #pipeline-board { grid-template-columns: 1fr !important; }
+  #pipe-dashboard { grid-template-columns: repeat(2, 1fr) !important; }
+}
+/* ── PIPELINE CARDS ── */
+.pipe-card {
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: 8px;
+  padding: .65rem .85rem;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  cursor: default;
+  transition: border-color .15s;
+  position: relative;
+}
+.pipe-card:hover { border-color: var(--k-border-hover); }
+.pipe-card-name { font-weight: 500; margin-bottom: 2px; }
+.pipe-card-contact { color: var(--k-muted); font-size: 11.5px; }
+.pipe-card-notes { color: var(--k-muted2); font-size: 11px; margin-top: 3px; font-style: italic; }
+.pipe-card-actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+}
+.pipe-card-btn {
+  width: 18px; height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--k-border);
+  background: transparent;
+  color: var(--k-muted);
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+}
+.pipe-card-btn:hover { color: var(--k-text); border-color: var(--k-border-hover); }
+
+@media (max-width: 780px) {
+  #section-calculateur > div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+  #pipeline-board { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 480px) {
+  .phase-stepper { flex-direction: column; }
+  .phase-step { border-right: none; border-bottom: 1px solid var(--k-border); }
+  .phase-step:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <span class="logo-dot"></span>
+    Kairos<span> · Portail associé</span>
+  </div>
+  <div class="header-right">
+    <div class="header-badge">Intégration</div>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section-label">Démarrage</div>
+    <div class="nav-item active" onclick="showSection('bienvenue', this)">
+      <span class="nav-icon">&#10022;</span>
+      Bienvenue
+      <span class="nav-check done" id="check-bienvenue">&#10003;</span>
+    </div>
+    <div class="nav-item" onclick="showSection('adn', this)">
+      <span class="nav-icon">&#9672;</span>
+      ADN Kairos
+      <span class="nav-check" id="check-adn"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('modele', this)">
+      <span class="nav-icon">&#9678;</span>
+      Modèle économique
+      <span class="nav-check" id="check-modele"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('apports', this)">
+      <span class="nav-icon">&#9733;</span>
+      Ce que Kairos vous apporte
+      <span class="nav-check" id="check-apports"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('posture', this)">
+      <span class="nav-icon">&#9670;</span>
+      Posture d'entrepreneur
+      <span class="nav-check" id="check-posture"></span>
+    </div>
+
+    <div class="sidebar-section-label">Parcours J1 → M3</div>
+    <div class="nav-item" onclick="showSection('parcours', this)">
+      <span class="nav-icon">&rarr;</span>
+      Checklist jalons
+      <span class="nav-check" id="check-parcours"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('mentor', this)">
+      <span class="nav-icon">&#8853;</span>
+      Mentor & réseau
+      <span class="nav-check" id="check-mentor"></span>
+    </div>
+
+    <div class="sidebar-section-label">Prospection</div>
+    <div class="nav-item" onclick="showSection('methode', this)">
+      <span class="nav-icon">&#9678;</span>
+      Méthode & routine
+      <span class="nav-check" id="check-methode"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('cercles', this)">
+      <span class="nav-icon">&#9684;</span>
+      Les 3 cercles
+      <span class="nav-check" id="check-cercles"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('templates', this)">
+      <span class="nav-icon">&#9993;</span>
+      Templates de messages
+      <span class="nav-check" id="check-templates"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('rdv', this)">
+      <span class="nav-icon">&#9998;</span>
+      Guide RDV découverte
+      <span class="nav-check" id="check-rdv"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('pipeline', this)">
+      <span class="nav-icon">&#9642;</span>
+      Tracker pipeline
+      <span class="nav-check" id="check-pipeline"></span>
+    </div>
+
+    <div class="sidebar-section-label">Outils actionnables</div>
+    <div class="nav-item" onclick="showSection('pitch', this)">
+      <span class="nav-icon">&#9673;</span>
+      Générateur de pitch
+      <span class="nav-check" id="check-pitch"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('objections', this)">
+      <span class="nav-icon">&#9708;</span>
+      Réponses aux objections
+      <span class="nav-check" id="check-objections"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('linkedin', this)">
+      <span class="nav-icon">&#9719;</span>
+      Stratégie LinkedIn
+      <span class="nav-check" id="check-linkedin"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('calculateur', this)">
+      <span class="nav-icon">&#9638;</span>
+      Calculateur Business Plan
+      <span class="nav-check" id="check-calculateur"></span>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-label">
+        <span>Progression</span>
+        <span id="progress-pct">1/16</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 10%"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- BIENVENUE -->
+    <div id="section-bienvenue" class="section active">
+      <div class="section-header">
+        <div class="section-eyebrow">Bienvenue dans le réseau</div>
+        <h1 class="section-title">Vous êtes associé·e Kairos.<br>Ce portail est votre point de départ.</h1>
+        <p class="section-subtitle">Tout ce qu'il faut savoir, comprendre et faire — de votre premier jour jusqu'à votre première mission signée.</p>
+      </div>
+      <div class="highlight">
+        <strong>Ce que Kairos n'est pas :</strong> une franchise, une agence d'intérim de cadres, un cabinet de conseil classique.<br>
+        <strong>Ce que Kairos est :</strong> un réseau de directeurs experts qui exercent à temps partagé pour les PME, avec une marque commune, une méthode partagée et un collectif solide. Vous êtes entrepreneur — pas salarié. Vous fixez votre tarif, vous choisissez vos clients, vous organisez votre temps.
+      </div>
+      <div class="badge-rse">&#9679; 1er réseau de direction à temps partagé labellisé Communauté LUCIE (RSE)</div>
+      <div class="card-grid">
+        <div class="card card-link" onclick="goTo('adn')">
+          <div class="card-icon">&#9670;</div>
+          <div class="card-title">ADN Kairos <span class="card-arrow">&rarr;</span></div>
+          <div class="card-desc">Le positionnement, les 9 fonctions couvertes, les chiffres clés du réseau</div>
+        </div>
+        <div class="card card-link" onclick="goTo('apports')">
+          <div class="card-icon">&#9733;</div>
+          <div class="card-title">Ce que Kairos vous apporte <span class="card-arrow">&rarr;</span></div>
+          <div class="card-desc">Marque, outils, formations, support juridique, exclusivité territoriale</div>
+        </div>
+        <div class="card card-link" onclick="goTo('parcours')">
+          <div class="card-icon">&#9776;</div>
+          <div class="card-title">Parcours J1 → M3 <span class="card-arrow">&rarr;</span></div>
+          <div class="card-desc">Checklist progressive avec jalons et actions concrètes pour chaque étape</div>
+        </div>
+        <div class="card card-link" onclick="goTo('pitch')">
+          <div class="card-icon">&#9678;</div>
+          <div class="card-title">Générateur de pitch <span class="card-arrow">&rarr;</span></div>
+          <div class="card-desc">Construisez votre pitch oral 90 secondes et votre bio LinkedIn en 5 minutes</div>
+        </div>
+        <div class="card card-link" onclick="goTo('objections')">
+          <div class="card-icon">&#9993;</div>
+          <div class="card-title">Réponses aux objections <span class="card-arrow">&rarr;</span></div>
+          <div class="card-desc">Les 8 objections clients les plus fréquentes avec les bons arguments Kairos</div>
+        </div>
+        <div class="card card-link" onclick="goTo('linkedin')">
+          <div class="card-icon">&#9889;</div>
+          <div class="card-title">Stratégie LinkedIn <span class="card-arrow">&rarr;</span></div>
+          <div class="card-desc">Titre, résumé, 3 posts de lancement — tout est prêt, il suffit de personnaliser</div>
+        </div>
+      </div>
+      <p style="font-size: 13px; color: var(--k-muted);">Naviguez dans le menu de gauche. Chaque section consultée est marquée &#10003;. Votre progression est sauvegardée automatiquement.</p>
+    </div>
+
+    <!-- ADN -->
+    <div id="section-adn" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Comprendre Kairos</div>
+        <h1 class="section-title">L'ADN du réseau</h1>
+        <p class="section-subtitle">Ce qui nous distingue vraiment — pas un slogan, une façon de travailler.</p>
+      </div>
+      <div class="adn-grid">
+        <div class="adn-card"><div class="adn-num">40</div><div class="adn-label">directeurs experts dans le réseau</div></div>
+        <div class="adn-card"><div class="adn-num">25 ans</div><div class="adn-label">d'expérience en moyenne par associé</div></div>
+        <div class="adn-card"><div class="adn-num">+150</div><div class="adn-label">entreprises accompagnées</div></div>
+        <div class="adn-card"><div class="adn-num">+100</div><div class="adn-label">missions en cours</div></div>
+      </div>
+      <div class="highlight">
+        <strong>La différence Kairos en 1 phrase :</strong> on ne compte pas le temps passé — on s'engage sur des résultats. Le client paie un abonnement mensuel, pas des jours-hommes. C'est notre principale ligne de rupture avec le marché du conseil.
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Le positionnement</div>
+          <div class="timeline-title">Directeur expert à temps partagé, pas consultant</div>
+          <div class="timeline-body">Vous êtes un vrai directeur intégré dans le CODIR du client. Vous connaissez les équipes, les enjeux, les tensions. Vous n'arrivez pas avec un PowerPoint — vous restez dans la durée. Vous êtes un <em>business partner</em>, sans prise de capital.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Les 9 fonctions couvertes</div>
+          <div class="timeline-title">Un directeur pour chaque enjeu de direction</div>
+          <div class="timeline-body">Kairos couvre 9 fonctions de direction. Si un client a besoin d'une fonction que vous ne couvrez pas, vous pouvez passer l'affaire à un co-associé — et percevoir une commission.</div>
+        </div>
+      </div>
+      <div class="func-grid">
+        <div class="func-chip">DAF — Direction Financière</div>
+        <div class="func-chip">DRH — Ressources Humaines</div>
+        <div class="func-chip">Dir. Commercial</div>
+        <div class="func-chip">Dir. Marketing</div>
+        <div class="func-chip">DSI — Systèmes d'Info</div>
+        <div class="func-chip">Dir. Achats</div>
+        <div class="func-chip">Dir. Supply Chain & Industriel</div>
+        <div class="func-chip">DG / DG Miroir</div>
+        <div class="func-chip">Dir. de la Transformation</div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Les cibles clients</div>
+          <div class="timeline-title">PME, PMI et start-ups</div>
+          <div class="timeline-body">Dirigeants qui ont les enjeux d'une grande entreprise mais pas les moyens d'un CDI de direction. Kairos vise une présence dans 70 villes françaises pour rendre l'expertise de direction accessible partout sur le territoire.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Le modèle pour le client</div>
+          <div class="timeline-title">Zéro risque, économique, performant</div>
+          <div class="timeline-body">Pas d'embauche, pas d'engagement longue durée — un abonnement mensuel flexible. Le directeur expert est aussi impliqué qu'un salarié intégré et bien plus qu'un consultant sur un projet ponctuel.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODÈLE ÉCONOMIQUE -->
+    <div id="section-modele" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Comprendre Kairos</div>
+        <h1 class="section-title">Le modèle économique</h1>
+        <p class="section-subtitle">Ce que vous facturez, ce que vous gardez, comment vous progressez.</p>
+      </div>
+      <div class="highlight">
+        <strong>Principe clé :</strong> vous êtes entrepreneur, pas salarié. Vous fixez votre tarif, vous choisissez vos clients, vous organisez votre temps. Kairos vous apporte la marque et les outils — vous apportez l'expertise et la relation.
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">&#128204;</div>
+          <div class="card-title">Tarification client</div>
+          <div class="card-desc">Abonnement mensuel fixe, non indexé sur le nombre de jours. Le temps passé n'est pas comptabilisé — ce qui compte, c'est la finalité et les résultats.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128260;</div>
+          <div class="card-title">Redevance Kairos — 550 &euro;/mois</div>
+          <div class="card-desc">Redevance mensuelle fixe quelle que soit votre activité. Couverte dès votre 1er client signé.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128200;</div>
+          <div class="card-title">Liberté d'organisation</div>
+          <div class="card-desc">Vous choisissez le temps que vous investissez. De nombreux associés mènent plusieurs activités en parallèle de Kairos. C'est vous qui définissez votre rythme et votre équilibre.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#129309;</div>
+          <div class="card-title">Passages d'affaires</div>
+          <div class="card-desc">Si vous sourcez un client pour un co-associé d'une autre fonction, vous percevez une commission sur la mission. Et vice versa.</div>
+        </div>
+      </div>
+      <div class="highlight-success">
+        <strong>Le revenu minimum viable :</strong> votre objectif initial est d'atteindre un revenu qui couvre vos charges et votre redevance, tout en vous laissant une base confortable. Ce seuil est propre à chaque associé — il dépend de votre situation personnelle, de vos charges, et du temps que vous souhaitez investir. Le calculateur Business Plan de ce portail vous aide à le projeter.
+      </div>
+
+      <h3 class="sub-heading">Droits et devoirs de l'associé</h3>
+      <div class="card-grid">
+        <div class="card" style="border-color: rgba(46,204,113,0.25);">
+          <div class="card-icon">&#10003;</div>
+          <div class="card-title">Vos droits</div>
+          <div class="card-desc">
+            <strong style="color:var(--k-text);">Licence de marque</strong> — utilisation de la marque Kairos, du logo et de l'identité visuelle sur votre zone d'exclusivité.<br><br>
+            <strong style="color:var(--k-text);">Exclusivité territoriale</strong> — votre zone géographique vous est réservée pour votre fonction.<br><br>
+            <strong style="color:var(--k-text);">Page dédiée</strong> — une page personnelle sur kairos.group et un dossier de presse à votre nom.<br><br>
+            <strong style="color:var(--k-text);">Outils & formations</strong> — accès à l'ensemble des outils commerciaux, supports métier et formations Kairos.<br><br>
+            <strong style="color:var(--k-text);">Collectif & leads</strong> — participation aux réunions régionales, au séminaire national, accès à Talkspirit, et bénéfice des passages d'affaires.<br><br>
+            <strong style="color:var(--k-text);">Parts sociales</strong> — possibilité d'acquérir des parts de la société, ouvrant droit à être élu au conseil de gestion de la marque.<br><br>
+            <strong style="color:var(--k-text);">Liberté totale</strong> — vous fixez votre tarif, choisissez vos clients, organisez votre temps. Vous pouvez mener d'autres activités en parallèle.
+          </div>
+        </div>
+        <div class="card" style="border-color: rgba(232,84,26,0.25);">
+          <div class="card-icon">&#9888;</div>
+          <div class="card-title">Vos devoirs</div>
+          <div class="card-desc">
+            <strong style="color:var(--k-text);">Redevance mensuelle</strong> — paiement de la redevance fixe de 550 &euro;/mois, quelle que soit votre niveau d'activité.<br><br>
+            <strong style="color:var(--k-text);">Bien représenter la marque Kairos</strong> — utiliser l'identité Kairos conformément à la charte, maintenir un niveau de qualité et de professionnalisme qui reflète les valeurs du réseau.<br><br>
+            <strong style="color:var(--k-text);">S'investir dans les activités du réseau</strong> — participer aux réunions régionales, au séminaire national, et consulter Talkspirit plusieurs fois par semaine. C'est le cœur du collectif : y contribuer activement (partager ses retours d'expérience, signaler les opportunités de passage d'affaires) fait partie de l'engagement de chaque associé.<br><br>
+            <strong style="color:var(--k-text);">Respecter la culture du réseau</strong> — entraide, bienveillance, transparence. Le collectif Kairos fonctionne parce que chaque associé y contribue avec respect et engagement.<br><br>
+            <strong style="color:var(--k-text);">Posture de directeur expert</strong> — se positionner comme un directeur intégré au CODIR, pas comme un consultant. Respecter le modèle Kairos : abonnement mensuel, engagement sur les résultats, pas de facturation au jour.<br><br>
+            <strong style="color:var(--k-text);">Exclusivité de fonction</strong> — exercer dans le cadre de votre fonction déclarée et respecter l'exclusivité territoriale des autres associés.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CE QUE KAIROS VOUS APPORTE -->
+    <div id="section-apports" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Comprendre Kairos</div>
+        <h1 class="section-title">Ce que Kairos vous apporte</h1>
+        <p class="section-subtitle">Marque, outils, formations, support juridique — tout ce qui accélère votre démarrage et votre développement.</p>
+      </div>
+      <div class="highlight">
+        <strong>Rejoindre Kairos, c'est :</strong> bénéficier, en tant qu'indépendant, d'un réseau à forte dimension humaine. Évoluer dans un environnement innovant qui casse les codes de l'entreprise. Une boîte à outils complète avec une vraie stratégie d'entreprise.
+      </div>
+      <h3 class="sub-heading">La marque & la visibilité</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">&#127760;</div>
+          <div class="card-title">Site internet dédié</div>
+          <div class="card-desc">Une page personnelle vous est dédiée sur kairos.group — votre vitrine professionnelle dans le réseau.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128196;</div>
+          <div class="card-title">Dossier de presse personnalisé</div>
+          <div class="card-desc">Un dossier de presse à votre nom et votre fonction, prêt à envoyer à vos prospects et prescripteurs.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#127380;</div>
+          <div class="card-title">Cartes de visite & identité</div>
+          <div class="card-desc">Cartes de visite aux couleurs Kairos, identité visuelle cohérente sur tous vos supports.</div>
+        </div>
+      </div>
+      <h3 class="sub-heading">L'accompagnement commercial</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">&#128187;</div>
+          <div class="card-title">Optimisation LinkedIn</div>
+          <div class="card-desc">Accompagnement pour optimiser votre profil LinkedIn et développer votre présence en ligne.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128197;</div>
+          <div class="card-title">Gestion de prise de RDV</div>
+          <div class="card-desc">Support dans la prise de rendez-vous commerciaux pour accélérer votre prospection.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128161;</div>
+          <div class="card-title">Apport de leads</div>
+          <div class="card-desc">Le réseau génère des leads qui peuvent vous être redirigés selon votre zone et votre fonction.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128101;</div>
+          <div class="card-title">Accompagnements terrain</div>
+          <div class="card-desc">Des co-associés ou le réseau vous accompagnent sur le terrain lors de vos premières missions.</div>
+        </div>
+      </div>
+      <h3 class="sub-heading">Les formations</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">&#127891;</div>
+          <div class="card-title">Formations en immersion</div>
+          <div class="card-desc">Travailler son charisme, trouver des solutions pour l'entreprise, connaissance de soi, prise de hauteur en outdoor coaching.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128218;</div>
+          <div class="card-title">Formations métier</div>
+          <div class="card-desc">LinkedIn, pitch, offre commerciale, méthodes de prospection — des formations continues pour rester au meilleur niveau.</div>
+        </div>
+      </div>
+      <h3 class="sub-heading">Le cadre juridique</h3>
+      <div class="highlight-info">
+        <strong>Support juridique inclus :</strong> contrat licence de marque sur 3 ans renouvelable sans frais, exclusivité territoriale sur votre zone, possibilité d'acquérir des parts sociales de la société avec droit d'éligibilité au conseil de gestion de la marque.
+      </div>
+    </div>
+
+    <!-- POSTURE D'ENTREPRENEUR -->
+    <div id="section-posture" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Changement de mindset</div>
+        <h1 class="section-title">Devenir entrepreneur :<br>le changement de posture</h1>
+        <p class="section-subtitle">Rejoindre Kairos, ce n'est pas juste changer de statut. C'est adopter une nouvelle façon de penser, d'agir et de se positionner.</p>
+      </div>
+
+      <div class="highlight">
+        <strong>Le virage fondamental :</strong> vous n'êtes plus salarié. Personne ne vous donnera d'objectifs, de fiche de poste ou de feuille de route. Vous êtes votre propre entreprise. Kairos vous donne les outils et le cadre — mais c'est vous qui décidez, vous qui agissez, vous qui construisez.
+      </div>
+
+      <h3 class="sub-heading">Les 5 changements de mindset essentiels</h3>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Mindset #1</div>
+          <div class="timeline-title">De salarié à entrepreneur : accepter l'incertitude</div>
+          <div class="timeline-body">En entreprise, le salaire tombe chaque mois. En tant qu'associé Kairos, votre revenu dépend de votre capacité à trouver et fidéliser vos clients. Ce n'est pas un risque — c'est une liberté. Mais elle demande une discipline nouvelle : prospection régulière, suivi de pipeline, gestion de trésorerie.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Mindset #2</div>
+          <div class="timeline-title">De expert technique à commercial de soi-même</div>
+          <div class="timeline-body">Vous avez 25 ans d'expertise. Le problème : personne ne le sait encore. Le plus grand changement de posture, c'est d'accepter que vendre n'est pas un gros mot. Vous ne vendez pas un produit — vous proposez votre expérience à des dirigeants qui en ont besoin. C'est un acte de service, pas de vente.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Mindset #3</div>
+          <div class="timeline-title">De la hiérarchie au réseau : votre force est collective</div>
+          <div class="timeline-body">En entreprise, vous aviez une équipe, un N+1, une structure. Chez Kairos, vous êtes indépendant mais jamais seul. Votre réflexe doit changer : au lieu de chercher un chef, cherchez un pair. Appelez un co-associé, partagez un lead, demandez un retour d'expérience. Le réseau ne fonctionne que si chacun y contribue.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Mindset #4</div>
+          <div class="timeline-title">De la perfection à l'action : le "good enough" qui avance</div>
+          <div class="timeline-body">En entreprise, vous aviez le temps de peaufiner. En tant qu'entrepreneur, l'action prime sur la perfection. Votre pitch ne sera pas parfait au jour 1 — ce n'est pas grave. Votre profil LinkedIn évoluera. Votre offre se clarifiera en la confrontant au terrain. L'important, c'est de commencer.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Mindset #5</div>
+          <div class="timeline-title">De prestataire à partenaire : la posture du directeur intégré</div>
+          <div class="timeline-body">Face au client, vous n'êtes pas un consultant externe qui passe et repart. Vous êtes un directeur expert qui s'intègre dans le CODIR, qui connaît les équipes, qui s'engage sur des résultats dans la durée. Cette posture se construit dès le premier rendez-vous : parlez comme un pair du dirigeant, pas comme un vendeur de services.</div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Les pièges à éviter dans les 90 premiers jours</h3>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">&#9888;</div>
+          <div class="card-title">Attendre que les clients viennent</div>
+          <div class="card-desc">La marque Kairos ouvre des portes, mais c'est vous qui devez les pousser. Prospection active dès la semaine 1 — ne repoussez pas au mois 2.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#9888;</div>
+          <div class="card-title">S'isoler</div>
+          <div class="card-desc">Le principal risque de l'indépendant. Participez aux réunions régionales, appelez votre mentor, postez sur Talkspirit. L'isolement tue la dynamique.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#9888;</div>
+          <div class="card-title">Se positionner en consultant</div>
+          <div class="card-desc">Ni dans votre discours, ni sur LinkedIn, ni en rendez-vous. Vous êtes un directeur expert intégré, pas un prestataire ponctuel. Les mots comptent.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#9888;</div>
+          <div class="card-title">Brader son tarif</div>
+          <div class="card-desc">La tentation du "je baisse mon prix pour décrocher le premier client" est forte. Résistez. Le modèle Kairos repose sur la valeur, pas sur le prix. Si vous bradez, vous envoyez le mauvais signal.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#9888;</div>
+          <div class="card-title">Vouloir tout faire seul</div>
+          <div class="card-desc">Si un prospect a besoin d'une autre fonction, passez l'affaire à un co-associé. Le passage d'affaires est au cœur du modèle — et vous touchez une commission.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#9888;</div>
+          <div class="card-title">Négliger LinkedIn</div>
+          <div class="card-desc">LinkedIn est votre première vitrine. Pas de profil optimisé = pas de crédibilité. Utilisez le Stratégie LinkedIn de ce portail dès le premier jour.</div>
+        </div>
+      </div>
+
+      <div class="highlight-success">
+        <strong>Le bon état d'esprit :</strong> vous avez l'expertise. Kairos vous donne la marque, les outils et le collectif. Votre job maintenant : oser aller vers les dirigeants, écouter leurs enjeux, et proposer votre valeur. Ce n'est pas de la vente — c'est de la mise en relation entre un besoin et une compétence. Et vous avez la compétence.
+      </div>
+
+      <!-- ── FONDAMENTAUX PRATIQUES ── -->
+      <h3 class="sub-heading" style="margin-top: 2rem;">Les fondamentaux pratiques de l'entrepreneur</h3>
+      <p style="font-size: 13px; color: var(--k-muted); margin-bottom: 1rem;">Le changement de posture, c'est aussi maîtriser des sujets que le salariat gérait pour vous. Voici les incontournables à mettre en place dès vos premières semaines.</p>
+
+      <div class="card-grid" style="grid-template-columns: 1fr; gap: 12px; margin-bottom: 1.5rem;">
+
+        <div class="card" style="border-left: 3px solid var(--k-orange);">
+          <div class="card-title">Gestion financière & trésorerie</div>
+          <div class="card-desc">C'est LE sujet que les anciens cadres sous-estiment le plus. En tant qu'entrepreneur, vous devez piloter votre argent comme vous piloteriez un P&L.
+
+<strong style="color:var(--k-text);">Les réflexes à adopter dès J1 :</strong>
+<br>• <strong style="color:var(--k-text);">Compte bancaire professionnel séparé</strong> — ne mélangez jamais perso et pro. C'est obligatoire en société (SASU, EURL) et fortement recommandé en micro. Cela simplifie la comptabilité et vous donne une vision claire.
+<br>• <strong style="color:var(--k-text);">Suivez vos dépenses et recettes chaque semaine</strong> — un simple tableur suffit au début. Notez chaque dépense, chaque encaissement. Ne laissez pas s'accumuler 3 mois de flou.
+<br>• <strong style="color:var(--k-text);">Gardez toujours 3 à 6 mois de trésorerie d'avance</strong> — c'est votre filet de sécurité. L'activité indépendante est cyclique : il y aura des mois pleins et des mois creux.
+<br>• <strong style="color:var(--k-text);">Provisionnez vos charges sociales</strong> — les 22% (ou plus selon votre régime) qui entrent sur votre compte ne vous appartiennent pas. Mettez-les de côté immédiatement sur un compte épargne dédié. Beaucoup de jeunes entrepreneurs se font piéger à la première régularisation URSSAF.
+<br>• <strong style="color:var(--k-text);">Anticipez la TVA</strong> — si vous dépassez les seuils de franchise en base, vous collecterez de la TVA. Ce n'est pas du revenu — c'est un dépôt temporaire. Provisionnez-la aussi.</div>
+        </div>
+
+        <div class="card" style="border-left: 3px solid var(--k-info);">
+          <div class="card-title">Votre expert-comptable : votre premier partenaire</div>
+          <div class="card-desc">Choisissez-le dès le départ, avant même de vous lancer. C'est un investissement, pas un coût.
+
+<strong style="color:var(--k-text);">Ce qu'il fait pour vous :</strong> déclarations fiscales et sociales, TVA, bilan annuel, conseil sur le statut juridique, optimisation de la rémunération, aide en cas de contrôle.
+
+<strong style="color:var(--k-text);">Comment le choisir :</strong> prenez un cabinet qui connaît les indépendants et les consultants. Évitez les gros cabinets généralistes où vous serez un dossier parmi 500. Demandez des recommandations à vos co-associés Kairos — beaucoup ont déjà un expert-comptable rodé au modèle du temps partagé.
+
+<strong style="color:var(--k-text);">Budget :</strong> comptez entre 100 et 250 €/mois HT selon le volume et le statut. C'est une charge déductible.</div>
+        </div>
+
+        <div class="card" style="border-left: 3px solid var(--k-success);">
+          <div class="card-title">Facturation & relances clients</div>
+          <div class="card-desc">La facturation, c'est votre salaire. Ne la traitez pas comme une corvée administrative — traitez-la comme une priorité.
+
+<strong style="color:var(--k-text);">Les bonnes pratiques :</strong>
+<br>• <strong style="color:var(--k-text);">Facturez rapidement</strong> — dans les 48h après le mois échu, pas 3 semaines après. Plus vous attendez, plus le client oublie.
+<br>• <strong style="color:var(--k-text);">Conditions de paiement claires</strong> — 30 jours fin de mois est le standard. Inscrivez-le dans votre contrat et sur chaque facture.
+<br>• <strong style="color:var(--k-text);">Relancez sans culpabiliser</strong> — un impayé à J+35 mérite un rappel courtois. À J+45, un appel direct. Ne laissez jamais filer. Ce n'est pas agressif, c'est professionnel.
+<br>• <strong style="color:var(--k-text);">Utilisez un outil de facturation</strong> — Henrri (gratuit), Freebe, Pennylane, Tiime ou Indy. Ils génèrent vos factures conformes, suivent les paiements et vous alertent sur les retards.</div>
+        </div>
+
+        <div class="card" style="border-left: 3px solid var(--k-warning);">
+          <div class="card-title">Assurances & protection</div>
+          <div class="card-desc">En tant que salarié, l'entreprise couvrait tout. En tant qu'entrepreneur, c'est à vous de vous protéger.
+
+<strong style="color:var(--k-text);">Les indispensables :</strong>
+<br>• <strong style="color:var(--k-text);">Responsabilité Civile Professionnelle (RC Pro)</strong> — elle vous couvre en cas de dommage causé à un client dans le cadre de votre mission. Certains clients l'exigent contractuellement. Comptez 300 à 800 €/an.
+<br>• <strong style="color:var(--k-text);">Mutuelle santé</strong> — obligatoire en SASU (vous êtes assimilé salarié), fortement conseillée en micro/EURL. Comparez les offres dédiées aux TNS (travailleurs non salariés).
+<br>• <strong style="color:var(--k-text);">Prévoyance</strong> — couvre la perte de revenus en cas d'arrêt maladie, accident ou invalidité. En tant qu'indépendant, les indemnités de base sont très faibles. Une prévoyance complémentaire est essentielle.</div>
+        </div>
+
+        <div class="card" style="border-left: 3px solid #9B59B6;">
+          <div class="card-title">Statut juridique : bien choisir dès le départ</div>
+          <div class="card-desc">Le choix du statut impacte votre fiscalité, votre protection sociale et votre crédibilité. Les principales options pour un associé Kairos :
+
+<br>• <strong style="color:var(--k-text);">SASU</strong> — statut assimilé salarié, meilleure protection sociale, crédibilité auprès des clients, mais charges plus élevées (~65% sur la rémunération). Idéal si vous visez un CA conséquent.
+<br>• <strong style="color:var(--k-text);">EURL / SARL</strong> — statut TNS, charges plus légères (~45%), bonne flexibilité fiscale (IS ou IR), adapté pour optimiser la rémunération entre salaire et dividendes.
+<br>• <strong style="color:var(--k-text);">Micro-entreprise</strong> — très simple administrativement, charges réduites (~22%), mais plafond de CA limité (77 700 € en prestations) et pas de déduction de charges. Peut convenir pour démarrer.
+<br>• <strong style="color:var(--k-text);">Portage salarial</strong> — vous restez « salarié » du portage, sécurité maximale, mais commissions élevées (8-12% du CA). Peut être une solution transitoire.
+
+<strong style="color:var(--k-text);">Conseil :</strong> n'essayez pas de trancher seul. Discutez-en avec votre expert-comptable en lui présentant votre situation familiale, patrimoniale et vos objectifs de revenus.</div>
+        </div>
+
+        <div class="card" style="border-left: 3px solid var(--k-text);">
+          <div class="card-title">Organisation & discipline hebdomadaire</div>
+          <div class="card-desc">L'entrepreneur n'a pas de manager pour structurer sa semaine. C'est une liberté — et un piège si vous ne vous organisez pas.
+
+<strong style="color:var(--k-text);">La règle d'or : bloquez du temps pour chaque rôle.</strong> Vous êtes à la fois directeur chez vos clients, commercial pour votre prospection, et gestionnaire de votre entreprise. Si vous ne planifiez pas, la prospection et l'administratif passent toujours en dernier.
+
+<br>• <strong style="color:var(--k-text);">Bloquez 1 à 2h par semaine pour l'administratif</strong> — facturation, notes de frais, classement des justificatifs, vérification du compte bancaire. Le vendredi matin est un bon créneau.
+<br>• <strong style="color:var(--k-text);">Ne négligez pas la compta au fil de l'eau</strong> — archivez chaque justificatif immédiatement (photo du ticket, email de confirmation). Votre expert-comptable vous remerciera en fin d'exercice.
+<br>• <strong style="color:var(--k-text);">Préservez vos journées de prospection</strong> — même quand vous avez des clients, gardez toujours au moins une demi-journée par semaine dédiée à la prospection et au réseau. C'est votre assurance vie professionnelle.</div>
+        </div>
+
+        <div class="card" style="border-left: 3px solid var(--k-success);">
+          <div class="card-title">Bien-être & énergie : durer dans le temps</div>
+          <div class="card-desc">L'entrepreneuriat est un marathon, pas un sprint. Beaucoup de nouveaux indépendants s'épuisent dans les premiers mois en voulant tout faire, tout de suite.
+
+<br>• <strong style="color:var(--k-text);">Attention au syndrome du « toujours travailler »</strong> — sans bureau à quitter à 18h, la frontière pro/perso disparaît. Posez-vous des horaires, même approximatifs. Votre efficacité en dépend.
+<br>• <strong style="color:var(--k-text);">Préservez votre énergie pour la prospection</strong> — c'est l'activité qui demande le plus de courage et de positivité. Si vous êtes épuisé, votre prospection en souffre en premier.
+<br>• <strong style="color:var(--k-text);">Cultivez un réseau de soutien</strong> — le réseau Kairos est là pour ça. Mais pensez aussi à rejoindre des cercles d'entrepreneurs locaux (CJD, Réseau Entreprendre, club de dirigeants). Partager ses doutes avec des pairs qui vivent la même chose, c'est thérapeutique.
+<br>• <strong style="color:var(--k-text);">Ne sous-estimez pas le syndrome de l'imposteur</strong> — après 25 ans d'expertise en entreprise, vous doutez de votre légitimité en tant qu'indépendant ? C'est normal, et ça passe. Parlez-en à votre mentor Kairos.</div>
+        </div>
+
+      </div>
+
+      <div class="highlight-info">
+        <strong>Checklist de démarrage administratif :</strong> ouvrir votre compte pro, choisir votre expert-comptable, souscrire votre RC Pro et votre mutuelle/prévoyance, paramétrer votre outil de facturation, créer votre espace URSSAF. Tout cela doit être fait dans vos 2 premières semaines — n'attendez pas d'avoir des clients.
+      </div>
+
+      <h3 class="sub-heading" style="margin-top: 2rem;">Votre profil Process Communication (PCM)</h3>
+      <div class="highlight-info">
+        <strong>Chaque nouvel associé passe le test Process Communication au début de son intégration.</strong> Ce n'est pas un gadget — c'est un outil fondamental pour comprendre votre fonctionnement, adapter votre communication face aux dirigeants, et mieux collaborer avec vos co-associés.
+      </div>
+
+      <div class="card-grid" style="margin-bottom: 1rem;">
+        <div class="card">
+          <div class="card-icon">&#128270;</div>
+          <div class="card-title">Mieux vous connaître</div>
+          <div class="card-desc">PCM identifie votre structure de personnalité — votre base, votre phase, vos points forts et vos besoins psychologiques. Comprendre votre profil, c'est comprendre comment vous réagissez au stress, à la pression commerciale et à l'incertitude de l'entrepreneuriat.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#127919;</div>
+          <div class="card-title">Mieux convaincre vos clients</div>
+          <div class="card-desc">Chaque dirigeant a un canal de communication préféré. Si vous savez identifier rapidement le profil de votre interlocuteur, vous adaptez votre pitch, votre posture en CODIR et votre façon de gérer les objections. C'est un avantage décisif en rendez-vous.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#129309;</div>
+          <div class="card-title">Mieux collaborer dans le réseau</div>
+          <div class="card-desc">Connaître votre profil et celui de vos co-associés facilite les échanges, les passages d'affaires et le travail en binôme. Moins de malentendus, plus de complémentarité.</div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Les 6 types de personnalité PCM</h3>
+      <p style="font-size: 13px; color: var(--k-muted); margin-bottom: 1rem;">Chaque personne possède les 6 types, mais dans un ordre et une intensité propres. Votre test vous révèle votre structure complète.</p>
+
+      <div class="card-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="card">
+          <div style="font-size: 1.3rem; margin-bottom: .4rem;">&#128218;</div>
+          <div class="card-title">Analyseur</div>
+          <div class="card-desc">Logique, organisé, factuel. A besoin de reconnaissance de son travail et de structuration. Communique par les faits et les données. <br><br><em style="color:var(--k-orange); font-size:11px;">En RDV client :</em> <span style="font-size:12px; color:var(--k-muted);">préparez des chiffres, soyez structuré, proposez un diagnostic clair.</span></div>
+        </div>
+        <div class="card">
+          <div style="font-size: 1.3rem; margin-bottom: .4rem;">&#10084;</div>
+          <div class="card-title">Empathique</div>
+          <div class="card-desc">Chaleureux, sensible, attentif aux autres. A besoin d'être reconnu en tant que personne. Communique par les ressentis et la relation. <br><br><em style="color:var(--k-orange); font-size:11px;">En RDV client :</em> <span style="font-size:12px; color:var(--k-muted);">créez du lien humain d'abord, montrez que vous comprenez leur vécu.</span></div>
+        </div>
+        <div class="card">
+          <div style="font-size: 1.3rem; margin-bottom: .4rem;">&#9889;</div>
+          <div class="card-title">Énergiseur</div>
+          <div class="card-desc">Spontané, créatif, ludique. A besoin de contacts et de stimulation. Communique par les réactions et l'humour. <br><br><em style="color:var(--k-orange); font-size:11px;">En RDV client :</em> <span style="font-size:12px; color:var(--k-muted);">apportez de l'énergie, proposez des idées originales, ne soyez pas trop rigide.</span></div>
+        </div>
+        <div class="card">
+          <div style="font-size: 1.3rem; margin-bottom: .4rem;">&#127942;</div>
+          <div class="card-title">Promoteur</div>
+          <div class="card-desc">Adaptable, charmeur, orienté action. A besoin d'excitation et de défis. Communique de façon directe et persuasive. <br><br><em style="color:var(--k-orange); font-size:11px;">En RDV client :</em> <span style="font-size:12px; color:var(--k-muted);">allez droit au but, montrez les résultats rapides, proposez un challenge.</span></div>
+        </div>
+        <div class="card">
+          <div style="font-size: 1.3rem; margin-bottom: .4rem;">&#128165;</div>
+          <div class="card-title">Imagineur</div>
+          <div class="card-desc">Calme, réfléchi, imaginatif. A besoin de solitude et de temps de réflexion. Communique de façon posée et introspective. <br><br><em style="color:var(--k-orange); font-size:11px;">En RDV client :</em> <span style="font-size:12px; color:var(--k-muted);">laissez des silences, posez des questions ouvertes, ne brusquez pas.</span></div>
+        </div>
+        <div class="card">
+          <div style="font-size: 1.3rem; margin-bottom: .4rem;">&#128175;</div>
+          <div class="card-title">Persévérant</div>
+          <div class="card-desc">Engagé, observateur, consciencieux. A besoin de reconnaissance de ses convictions. Communique par les opinions et les valeurs. <br><br><em style="color:var(--k-orange); font-size:11px;">En RDV client :</em> <span style="font-size:12px; color:var(--k-muted);">partagez vos convictions, montrez votre engagement, respectez les siennes.</span></div>
+        </div>
+      </div>
+
+      <div class="highlight" style="margin-top: 1rem;">
+        <strong>En pratique chez Kairos :</strong> votre profil PCM vous aide à comprendre pourquoi certains aspects du changement de posture sont plus naturels pour vous que d'autres. Un Promoteur aura moins de mal à prospecter mais devra se discipliner sur le suivi. Un Analyseur sera brillant en diagnostic mais devra travailler son aisance relationnelle en networking. Un Empathique créera du lien facilement mais devra oser parler tarif sans culpabiliser. Connaître votre profil, c'est savoir sur quoi concentrer vos efforts.
+      </div>
+    </div>
+
+    <!-- PARCOURS JALONS -->
+    <div id="section-parcours" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Parcours d'intégration</div>
+        <h1 class="section-title">Vos jalons J1 → M3</h1>
+        <p class="section-subtitle">Cochez chaque action au fur et à mesure. Votre progression est sauvegardée automatiquement.</p>
+      </div>
+
+      <div class="phase-stepper">
+        <div class="phase-step active-phase" onclick="showPhase(0)"><span class="step-num">Semaine 1</span>J1 → J7</div>
+        <div class="phase-step" onclick="showPhase(1)"><span class="step-num">Mois 1</span>J7 → J30</div>
+        <div class="phase-step" onclick="showPhase(2)"><span class="step-num">Mois 2</span>M1 → M2</div>
+        <div class="phase-step" onclick="showPhase(3)"><span class="step-num">Mois 3</span>M2 → M3</div>
+      </div>
+
+      <div id="phase-0">
+        <p style="font-size: 13px; color: var(--k-muted); margin-bottom: 1rem;">Priorité : comprendre le modèle et enclencher votre visibilité.</p>
+        <div class="checklist">
+          <div class="check-item" data-key="p0-1"><div class="check-box"></div><div class="check-text"><div class="check-label">Lire ce portail de A à Z</div><div class="check-detail">Toutes les sections, notamment ADN, modèle économique, apports et objections</div></div><span class="check-tag">J1</span></div>
+          <div class="check-item" data-key="p0-2"><div class="check-box"></div><div class="check-text"><div class="check-label">Prendre contact avec votre mentor Kairos</div><div class="check-detail">Premier appel de bienvenue — 30 min, pas de préparation requise</div></div><span class="check-tag">J2</span></div>
+          <div class="check-item" data-key="p0-3"><div class="check-box"></div><div class="check-text"><div class="check-label">Rejoindre Talkspirit et prendre vos marques</div><div class="check-detail">Se présenter dans le fil "Nouveaux associés", rejoindre votre groupe régional, parcourir les ressources. À consulter plusieurs fois par semaine — c'est le cœur du réseau.</div></div><span class="check-tag">J3</span></div>
+          <div class="check-item" data-key="p0-4"><div class="check-box"></div><div class="check-text"><div class="check-label">Vérifier votre page dédiée sur kairos.group</div><div class="check-detail">Votre profil sur le site Kairos doit être en ligne — vérifiez les infos et la photo</div></div><span class="check-tag">J4</span></div>
+          <div class="check-item" data-key="p0-5"><div class="check-box"></div><div class="check-text"><div class="check-label">Optimiser votre profil LinkedIn</div><div class="check-detail">Titre, bannière, résumé — section Stratégie LinkedIn disponible dans ce portail</div></div><span class="check-tag">J5</span></div>
+          <div class="check-item" data-key="p0-6"><div class="check-box"></div><div class="check-text"><div class="check-label">Publier votre post de lancement LinkedIn</div><div class="check-detail">Script disponible dans la section Stratégie LinkedIn</div></div><span class="check-tag">J7</span></div>
+        </div>
+      </div>
+
+      <div id="phase-1" style="display:none">
+        <p style="font-size: 13px; color: var(--k-muted); margin-bottom: 1rem;">Priorité : construire votre positionnement et amorcer la prospection.</p>
+        <div class="checklist">
+          <div class="check-item" data-key="p1-1"><div class="check-box"></div><div class="check-text"><div class="check-label">Générer votre pitch 90 secondes</div><div class="check-detail">Utiliser le générateur dans ce portail — tester à voix haute 5 fois</div></div><span class="check-tag">J10</span></div>
+          <div class="check-item" data-key="p1-2"><div class="check-box"></div><div class="check-text"><div class="check-label">Cartographier vos 30 contacts prioritaires</div><div class="check-detail">Anciens collègues, clients, dirigeants — à qui vous pouvez parler en confiance</div></div><span class="check-tag">J14</span></div>
+          <div class="check-item" data-key="p1-3"><div class="check-box"></div><div class="check-text"><div class="check-label">Identifier vos prescripteurs clés</div><div class="check-detail">Experts-comptables, avocats d'affaires, banquiers — les meilleurs apporteurs d'affaires PME</div></div><span class="check-tag">J15</span></div>
+          <div class="check-item" data-key="p1-4"><div class="check-box"></div><div class="check-text"><div class="check-label">Envoyer vos 10 premiers messages LinkedIn</div><div class="check-detail">Messages de reconnexion sincères, pas de pitch commercial — juste reprendre contact</div></div><span class="check-tag">J18</span></div>
+          <div class="check-item" data-key="p1-5"><div class="check-box"></div><div class="check-text"><div class="check-label">Participer à la réunion régionale Kairos</div><div class="check-detail">Se présenter, écouter les co-associés, identifier les synergies et passages d'affaires</div></div><span class="check-tag">J20</span></div>
+          <div class="check-item" data-key="p1-6"><div class="check-box"></div><div class="check-text"><div class="check-label">Obtenir 3 rendez-vous de découverte</div><div class="check-detail">Avec des dirigeants dans votre zone — sans objectif de vente, pour écouter leurs enjeux</div></div><span class="check-tag">J30</span></div>
+        </div>
+      </div>
+
+      <div id="phase-2" style="display:none">
+        <p style="font-size: 13px; color: var(--k-muted); margin-bottom: 1rem;">Priorité : convertir vos rendez-vous en propositions commerciales.</p>
+        <div class="checklist">
+          <div class="check-item" data-key="p2-1"><div class="check-box"></div><div class="check-text"><div class="check-label">Envoyer votre première proposition Kairos</div><div class="check-detail">Utiliser le modèle de proposition disponible sur Talkspirit</div></div><span class="check-tag">M1+2</span></div>
+          <div class="check-item" data-key="p2-2"><div class="check-box"></div><div class="check-text"><div class="check-label">Deuxième appel mentor — bilan à 30 jours</div><div class="check-detail">Partager vos blocages, ajuster la stratégie commerciale</div></div><span class="check-tag">M1+2</span></div>
+          <div class="check-item" data-key="p2-3"><div class="check-box"></div><div class="check-text"><div class="check-label">Publier 4 posts LinkedIn (1 par semaine)</div><div class="check-detail">Suivre le calendrier éditorial Kairos ou l'agent LinkedIn</div></div><span class="check-tag">M2</span></div>
+          <div class="check-item" data-key="p2-4"><div class="check-box"></div><div class="check-text"><div class="check-label">Participer à une formation Kairos</div><div class="check-detail">Pitch, LinkedIn, offre commerciale — choisissez la plus pertinente pour votre démarrage</div></div><span class="check-tag">M2</span></div>
+        </div>
+      </div>
+
+      <div id="phase-3" style="display:none">
+        <p style="font-size: 13px; color: var(--k-muted); margin-bottom: 1rem;">Objectif : votre premier client signé et la première mission lancée.</p>
+        <div class="checklist">
+          <div class="check-item" data-key="p3-1"><div class="check-box"></div><div class="check-text"><div class="check-label">Signer votre premier client</div><div class="check-detail">Convention de direction + lettre de mission — les deux documents sont sur Talkspirit</div></div><span class="check-tag">M3</span></div>
+          <div class="check-item" data-key="p3-2"><div class="check-box"></div><div class="check-text"><div class="check-label">Réaliser le diagnostic 90 jours chez ce client</div><div class="check-detail">Kit de diagnostic disponible — questions d'audit, matrice enjeux/urgence, restitution dirigeant</div></div><span class="check-tag">M3</span></div>
+          <div class="check-item" data-key="p3-3"><div class="check-box"></div><div class="check-text"><div class="check-label">Troisième appel mentor — bilan M3</div><div class="check-detail">Évaluer le démarrage, préparer les 3 prochains mois, fixer le nouvel objectif</div></div><span class="check-tag">M3</span></div>
+          <div class="check-item" data-key="p3-4"><div class="check-box"></div><div class="check-text"><div class="check-label">Identifier votre 2e et 3e prospect chaud</div><div class="check-detail">Votre pipeline doit déjà compter 2–3 opportunités en discussion pour atteindre le rythme de croisière</div></div><span class="check-tag">M3</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENTOR -->
+    <div id="section-mentor" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Réseau & collectif</div>
+        <h1 class="section-title">Votre mentor & le collectif</h1>
+        <p class="section-subtitle">L'isolement est le principal risque du travailleur indépendant. Kairos l'a conçu autrement.</p>
+      </div>
+      <div class="highlight">
+        <strong>Le principe du parrainage :</strong> chaque nouvel associé est accompagné par un associé senior de la même fonction pendant ses 3 premiers mois. 3 appels structurés, des réponses directes, pas de jugement. Votre mentor est votre premier filet de sécurité.
+      </div>
+      <div class="mentor-card">
+        <div class="mentor-avatar">&#128100;</div>
+        <div>
+          <div class="mentor-name">Votre mentor vous sera assigné sous 48h</div>
+          <div class="mentor-role">Un associé senior de votre fonction — contactez kairos@kairos.group pour le confirmer</div>
+        </div>
+      </div>
+      <h3 class="sub-heading">Les 3 appels de parrainage</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Appel 1 — Semaine 1</div>
+          <div class="timeline-title">Découverte & premières questions</div>
+          <div class="timeline-body">Votre mentor répond à toutes vos questions sur le modèle, la prospection, le pitch. Vous partagez votre situation de départ. Durée : 45 min.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Appel 2 — Mois 1–2</div>
+          <div class="timeline-title">Bilan & ajustements</div>
+          <div class="timeline-body">Vous faites le point sur vos premiers contacts, les blocages rencontrés, les propositions envoyées. Ajustement de la stratégie ensemble. Durée : 30 min.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Appel 3 — Mois 3</div>
+          <div class="timeline-title">Bilan M3 & suite</div>
+          <div class="timeline-body">Vous avez (normalement) votre premier client. On prépare ensemble les 3 prochains mois, on fixe les nouveaux objectifs. Durée : 30 min.</div>
+        </div>
+      </div>
+      <h3 class="sub-heading">Talkspirit — le cœur du réseau</h3>
+      <div class="highlight">
+        <strong>Talkspirit est l'outil de communication central du réseau Kairos.</strong> C'est là que se partagent les ressources, les leads, les retours d'expérience, les actualités du réseau et les échanges entre associés. Il est essentiel de le consulter <strong>plusieurs fois par semaine</strong> pour rester connecté au collectif et ne rien manquer.
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">&#128172;</div>
+          <div class="card-title">Discussions & entraide</div>
+          <div class="card-desc">Posez vos questions, partagez vos situations clients, demandez un avis à un co-associé. Le réseau répond vite — c'est sa force.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128194;</div>
+          <div class="card-title">Ressources & documents</div>
+          <div class="card-desc">Modèles de propositions, lettres de mission, conventions de direction, kits de diagnostic — tous les documents métier sont centralisés ici.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128161;</div>
+          <div class="card-title">Passages d'affaires</div>
+          <div class="card-desc">Les leads et opportunités sont postés sur Talkspirit. Consultez régulièrement pour ne pas rater une affaire dans votre zone ou votre fonction.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#127988;</div>
+          <div class="card-title">Groupes régionaux</div>
+          <div class="card-desc">Chaque région a son groupe dédié. C'est là que se coordonnent les réunions régionales et les échanges de proximité.</div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Les autres rendez-vous du collectif</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">&#128205;</div>
+          <div class="card-title">Réunion régionale mensuelle</div>
+          <div class="card-desc">Votre groupe régional se réunit une fois par mois. Partage de pratiques, veille, passages d'affaires entre co-associés.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#127908;</div>
+          <div class="card-title">Séminaire national annuel</div>
+          <div class="card-desc">Le grand rendez-vous de tout le réseau. Formation, cohésion, vision Kairos pour l'année à venir.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#127968;</div>
+          <div class="card-title">Espaces de coworking</div>
+          <div class="card-desc">Accès à des espaces de coworking pour travailler, recevoir vos clients ou retrouver vos co-associés.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PROSPECTION : MÉTHODE & ROUTINE            -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="section-methode" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Prospection</div>
+        <h1 class="section-title">Méthode & routine hebdomadaire</h1>
+        <p class="section-subtitle">La prospection n'est pas un talent inné — c'est une discipline. Voici la méthode et le rythme à tenir pour remplir votre pipeline.</p>
+      </div>
+
+      <div class="highlight">
+        <strong>Le principe fondamental :</strong> la prospection est un marathon, pas un sprint. Les associés qui réussissent le plus vite ne sont pas ceux qui prospectent le plus fort une semaine — ce sont ceux qui prospectent régulièrement, chaque semaine, sans exception. Même avec 3 clients actifs, vous continuez.
+      </div>
+
+      <h3 class="sub-heading">Les 4 phases de la prospection Kairos</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Phase 1 — Sourcing</div>
+          <div class="timeline-title">Identifier les bons interlocuteurs</div>
+          <div class="timeline-body">Cartographier votre réseau existant (cercle 1), identifier les prescripteurs clés de votre zone (cercle 2), repérer les dirigeants sur LinkedIn (cercle 3). L'objectif : avoir toujours une liste de 10 à 20 personnes à contacter.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Phase 2 — Prise de contact</div>
+          <div class="timeline-title">Envoyer le bon message au bon moment</div>
+          <div class="timeline-body">Pas de pitch à froid. Un message personnalisé, sincère, qui crée du lien avant de parler business. Chaque cercle a son approche — utilisez les templates de ce portail.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Phase 3 — RDV de découverte</div>
+          <div class="timeline-title">Écouter avant de proposer</div>
+          <div class="timeline-body">Le premier rendez-vous n'est pas un pitch. C'est un échange pour comprendre les enjeux du dirigeant. Si les enjeux sont réels et dans votre périmètre, vous proposez un 2e RDV plus ciblé. Voir la section "Guide RDV découverte".</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Phase 4 — Proposition & closing</div>
+          <div class="timeline-title">Formuler une offre claire et suivre</div>
+          <div class="timeline-body">Envoyez votre proposition dans les 48h après le RDV qualifié. Relancez à J+5 si pas de réponse. Ne laissez jamais une proposition mourir en silence — un "non" est mieux qu'un silence.</div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Votre routine hebdomadaire</h3>
+      <div class="highlight-info">
+        <strong>Bloquez 3 à 4 heures par semaine</strong> dédiées exclusivement à la prospection. Même quand vous êtes en mission. Surtout quand vous êtes en mission. Un pipeline vide se remplit en 3 mois — anticiper, c'est survivre.
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="card">
+          <div class="card-icon">&#128197;</div>
+          <div class="card-title">Lundi — Planification</div>
+          <div class="card-desc">Revoyez votre pipeline. Qui relancer ? Qui contacter cette semaine ? Préparez 5 messages personnalisés. Consultez Talkspirit pour les leads réseau. <br><strong style="color:var(--k-text); font-size:11px;">30 min</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128172;</div>
+          <div class="card-title">Mardi/Mercredi — Actions</div>
+          <div class="card-desc">Envoyez vos messages LinkedIn et emails. Passez 2 à 3 appels de relance ou de prise de contact. Contactez 1 prescripteur. <br><strong style="color:var(--k-text); font-size:11px;">1h à 1h30</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128221;</div>
+          <div class="card-title">Jeudi — Contenu</div>
+          <div class="card-desc">Publiez un post LinkedIn (ou préparez-le). Commentez 5 posts de dirigeants de votre zone. Rendez-vous visibles sans pitcher. <br><strong style="color:var(--k-text); font-size:11px;">45 min</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128200;</div>
+          <div class="card-title">Vendredi — Bilan</div>
+          <div class="card-desc">Mettez à jour votre tracker pipeline. Combien de contacts ? Combien de RDV obtenus ? Combien de propositions envoyées ? Notez les apprentissages de la semaine. <br><strong style="color:var(--k-text); font-size:11px;">30 min</strong></div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Les indicateurs à suivre</h3>
+      <div class="adn-grid" style="grid-template-columns: repeat(4,1fr);">
+        <div class="adn-card"><div class="adn-num">5</div><div class="adn-label">messages envoyés par semaine</div></div>
+        <div class="adn-card"><div class="adn-num">2</div><div class="adn-label">RDV de découverte par mois</div></div>
+        <div class="adn-card"><div class="adn-num">1</div><div class="adn-label">proposition envoyée par mois</div></div>
+        <div class="adn-card"><div class="adn-num">1</div><div class="adn-label">post LinkedIn par semaine</div></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PROSPECTION : LES 3 CERCLES                 -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="section-cercles" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Prospection</div>
+        <h1 class="section-title">Les 3 cercles de prospection</h1>
+        <p class="section-subtitle">Toute votre prospection se structure autour de 3 cercles concentriques — du plus chaud au plus froid.</p>
+      </div>
+
+      <!-- Visuel des 3 cercles -->
+      <div style="display: flex; justify-content: center; margin-bottom: 2rem;">
+        <div style="position: relative; width: 340px; height: 340px;">
+          <div style="position:absolute; width:340px; height:340px; border-radius:50%; background:rgba(232,84,26,0.06); border:1px solid rgba(232,84,26,0.15); display:flex; align-items:flex-end; justify-content:center; padding-bottom:24px;">
+            <span style="font-size:11px; color:var(--k-muted); text-transform:uppercase; letter-spacing:.06em;">Cercle 3 — Prospection froide</span>
+          </div>
+          <div style="position:absolute; top:50px; left:50px; width:240px; height:240px; border-radius:50%; background:rgba(232,84,26,0.10); border:1px solid rgba(232,84,26,0.25); display:flex; align-items:flex-end; justify-content:center; padding-bottom:20px;">
+            <span style="font-size:11px; color:var(--k-muted); text-transform:uppercase; letter-spacing:.06em;">Cercle 2 — Prescripteurs</span>
+          </div>
+          <div style="position:absolute; top:105px; left:105px; width:130px; height:130px; border-radius:50%; background:rgba(232,84,26,0.18); border:1px solid rgba(232,84,26,0.4); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:2px;">
+            <span style="font-size:12px; font-weight:500; color:var(--k-orange);">Cercle 1</span>
+            <span style="font-size:10px; color:var(--k-muted);">Réseau chaud</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cercle 1 -->
+      <div class="highlight" style="border-color: rgba(232,84,26,0.4);">
+        <strong>Cercle 1 — Votre réseau chaud</strong><br>
+        Ce sont les gens qui vous connaissent déjà et vous font confiance. Anciens collègues, anciens managers, anciens clients, contacts directs. C'est par là que vous commencez — et c'est souvent de là que vient votre premier client.
+      </div>
+      <div class="card-grid" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="card-title">Qui contacter</div>
+          <div class="card-desc">Anciens collègues devenus dirigeants. Anciens clients. Anciens N+1 et N-1. Amis entrepreneurs. Contacts LinkedIn avec qui vous avez vraiment travaillé.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Comment les aborder</div>
+          <div class="card-desc">Message de reconnexion sincère. Pas de pitch. "Je me lance dans une nouvelle aventure, j'aimerais te raconter et avoir ton avis." Puis en RDV : écouter leurs enjeux et voir si un besoin émerge.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Objectif</div>
+          <div class="card-desc">Cartographier 30 contacts prioritaires dans les 15 premiers jours. En contacter 10 la première semaine. Obtenir 3 RDV dans le mois.</div>
+        </div>
+      </div>
+
+      <!-- Cercle 2 -->
+      <div class="highlight-info">
+        <strong>Cercle 2 — Vos prescripteurs</strong><br>
+        Ce sont des professionnels qui côtoient les dirigeants de PME au quotidien et qui peuvent vous recommander. Ils ne sont pas vos clients — ils sont vos apporteurs d'affaires.
+      </div>
+      <div class="card-grid" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="card-title">Les profils clés</div>
+          <div class="card-desc"><strong style="color:var(--k-text);">Experts-comptables</strong> — ils connaissent les finances de leurs clients et savent qui a besoin d'un DAF ou d'une restructuration.<br><br><strong style="color:var(--k-text);">Avocats d'affaires</strong> — ils voient les conflits sociaux, les transmissions, les croissances externes.<br><br><strong style="color:var(--k-text);">Banquiers d'entreprise</strong> — ils financent les projets et savent qui manque de structure.<br><br><strong style="color:var(--k-text);">Consultants non concurrents</strong> — coachs, consultants IT, consultants qualité.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Comment les aborder</div>
+          <div class="card-desc">Proposez un café ou un déjeuner. Expliquez le modèle Kairos — ils ne le connaissent probablement pas. Montrez que vous êtes complémentaire, pas concurrent. Demandez : "Dans votre portefeuille clients, qui pourrait avoir besoin d'un directeur [fonction] sans pouvoir embaucher ?"</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Objectif</div>
+          <div class="card-desc">Identifier 3 prescripteurs prioritaires dans votre zone d'ici la fin du mois 2. Les rencontrer. Établir une relation de confiance — les recommandations viendront naturellement ensuite.</div>
+        </div>
+      </div>
+
+      <!-- Cercle 3 -->
+      <div class="highlight-success">
+        <strong>Cercle 3 — Prospection froide</strong><br>
+        Ce sont des dirigeants que vous ne connaissez pas encore. Plus long à convertir, mais indispensable pour élargir votre pipeline au-delà de votre réseau existant.
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Les canaux</div>
+          <div class="card-desc"><strong style="color:var(--k-text);">LinkedIn</strong> — publications régulières + connexion ciblée avec des dirigeants de PME de votre zone.<br><br><strong style="color:var(--k-text);">Événements</strong> — clubs d'affaires, CCI, salons professionnels, petits-déjeuners réseau.<br><br><strong style="color:var(--k-text);">Apéros entrepreneurs</strong> — les événements informels sont souvent les plus efficaces.<br><br><strong style="color:var(--k-text);">Talkspirit</strong> — les leads partagés par le réseau Kairos.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Comment les aborder</div>
+          <div class="card-desc">Ne pitchez jamais à froid. Apportez de la valeur d'abord : commentez leurs posts, partagez un article utile, posez une question pertinente. Quand le lien est créé, proposez un échange. Le message type : "J'accompagne des dirigeants de PME en [zone] sur des enjeux [fonction]. Je serais curieux d'échanger sur les vôtres."</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Objectif</div>
+          <div class="card-desc">Construire progressivement votre visibilité locale. C'est un investissement à moyen terme — les premiers résultats arrivent en général entre le mois 3 et le mois 6.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PROSPECTION : TEMPLATES DE MESSAGES          -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="section-templates" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Prospection</div>
+        <h1 class="section-title">Templates de messages</h1>
+        <p class="section-subtitle">Des messages prêts à personnaliser pour chaque situation de prospection. Copiez, adaptez, envoyez.</p>
+      </div>
+
+      <div class="highlight">
+        <strong>Règle d'or :</strong> chaque message doit être personnalisé. Un template copié-collé sans adaptation se voit immédiatement et produit l'effet inverse. Prenez 2 minutes pour adapter le message à la personne et à votre relation avec elle.
+      </div>
+
+      <div id="templates-list"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PROSPECTION : GUIDE RDV DÉCOUVERTE           -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="section-rdv" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Prospection</div>
+        <h1 class="section-title">Guide du RDV de découverte</h1>
+        <p class="section-subtitle">Votre premier rendez-vous avec un dirigeant est décisif. Voici comment le structurer pour écouter, comprendre et poser les bases d'une collaboration.</p>
+      </div>
+
+      <div class="highlight">
+        <strong>Ce que ce RDV n'est pas :</strong> un pitch commercial. Vous n'êtes pas là pour vendre. Vous êtes là pour comprendre si ce dirigeant a un vrai enjeu dans votre périmètre, et s'il y a une base de confiance pour travailler ensemble.
+      </div>
+
+      <h3 class="sub-heading">La structure en 4 temps (45-60 min)</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Temps 1 — Connexion (5 min)</div>
+          <div class="timeline-title">Créer le lien humain</div>
+          <div class="timeline-body">Remerciez pour le temps accordé. Parlez de ce qui vous a amené à contacter cette personne. Posez le cadre : "Je suis là pour comprendre vos enjeux, pas pour pitcher quoi que ce soit."</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Temps 2 — Exploration (25 min)</div>
+          <div class="timeline-title">Écouter et questionner</div>
+          <div class="timeline-body">C'est le cœur du RDV. Vous parlez 20%, le dirigeant parle 80%. Posez des questions ouvertes. Creusez les réponses. Ne cherchez pas à résoudre — cherchez à comprendre.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Temps 3 — Miroir (10 min)</div>
+          <div class="timeline-title">Reformuler et valider</div>
+          <div class="timeline-body">Résumez ce que vous avez compris. "Si je comprends bien, votre enjeu principal est... et aujourd'hui, ce qui vous manque c'est..." Le dirigeant doit se sentir compris. C'est là que la confiance se construit.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-day">Temps 4 — Suite (5 min)</div>
+          <div class="timeline-title">Proposer la prochaine étape</div>
+          <div class="timeline-body">Si l'enjeu est réel : "Je pense pouvoir vous aider sur ce sujet. Est-ce que ça vous intéresserait qu'on se revoie pour que je vous présente comment j'aborderais ça concrètement ?" Si pas d'enjeu immédiat : restez en contact, c'est un prospect futur.</div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Les questions à poser</h3>
+      <div class="card-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="card">
+          <div class="card-title">Comprendre l'entreprise</div>
+          <div class="card-desc">
+            "Pouvez-vous me raconter votre entreprise en quelques mots ?"<br><br>
+            "Combien de salariés ? Quel CA ?"<br><br>
+            "Quels sont vos principaux défis aujourd'hui ?"<br><br>
+            "Qu'est-ce qui vous empêche de dormir en ce moment ?"
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Creuser les enjeux</div>
+          <div class="card-desc">
+            "Qu'avez-vous déjà essayé pour résoudre ce sujet ?"<br><br>
+            "Qu'est-ce qui n'a pas fonctionné et pourquoi ?"<br><br>
+            "Si ce problème était résolu dans 6 mois, ça changerait quoi pour vous ?"<br><br>
+            "Qui s'en occupe aujourd'hui en interne ?"
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Évaluer le timing</div>
+          <div class="card-desc">
+            "C'est un sujet urgent ou plutôt structurel ?"<br><br>
+            "Avez-vous un budget prévu pour ce type d'accompagnement ?"<br><br>
+            "Qui d'autre est impliqué dans cette décision ?"<br><br>
+            "Quel serait le bon moment pour avancer ?"
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Ouvrir vers Kairos</div>
+          <div class="card-desc">
+            "Vous connaissez le principe du directeur à temps partagé ?"<br><br>
+            "Avez-vous déjà travaillé avec un profil externe au CODIR ?"<br><br>
+            "Ce qui vous manque, c'est plutôt de l'expertise ponctuelle ou un vrai pilotage dans la durée ?"
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Les signaux d'achat à repérer</h3>
+      <div class="card-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="card" style="border-color: rgba(46,204,113,0.25);">
+          <div class="card-title" style="color: var(--k-success);">Signaux positifs</div>
+          <div class="card-desc">Le dirigeant pose des questions sur votre fonctionnement. Il parle de "quand" plutôt que de "si". Il vous demande vos tarifs. Il mentionne un projet concret. Il dit "on devrait se revoir".</div>
+        </div>
+        <div class="card" style="border-color: rgba(231,76,60,0.25);">
+          <div class="card-title" style="color: #e74c3c;">Signaux de vigilance</div>
+          <div class="card-desc">Il dit "c'est intéressant" sans poser de questions. Il reporte sans proposer de date. Il insiste sur le prix avant de parler des enjeux. Il dit "je vais y réfléchir" sans engagement concret.</div>
+        </div>
+      </div>
+
+      <div class="highlight-info" style="margin-top: 1rem;">
+        <strong>Après le RDV :</strong> envoyez un email de synthèse dans les 24h. Reformulez les enjeux discutés, proposez la prochaine étape. C'est ce qui vous distingue d'un simple échange informel — vous êtes un professionnel structuré. Template disponible dans la section "Templates de messages".
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PROSPECTION : TRACKER PIPELINE               -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="section-pipeline" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Prospection</div>
+        <h1 class="section-title">Tracker pipeline</h1>
+        <p class="section-subtitle">Suivez vos prospects, vos relances, vos objectifs d'activité et votre CA potentiel — tout en un seul endroit.</p>
+      </div>
+
+      <!-- ── DASHBOARD SYNTHÈSE ── -->
+      <div class="adn-grid" id="pipe-dashboard" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 1.5rem;">
+        <div class="adn-card"><div class="adn-num" id="dash-actifs">0</div><div class="adn-label">Prospects actifs</div></div>
+        <div class="adn-card"><div class="adn-num" style="color:var(--k-orange)" id="dash-ca">0 €</div><div class="adn-label">CA potentiel pipeline</div></div>
+        <div class="adn-card"><div class="adn-num" style="color:var(--k-warning)" id="dash-relances">0</div><div class="adn-label">Relances cette semaine</div></div>
+        <div class="adn-card"><div class="adn-num" style="color:var(--k-success)" id="dash-gagnes">0</div><div class="adn-label">Clients gagnés</div></div>
+        <div class="adn-card"><div class="adn-num" style="color:var(--k-info)" id="dash-taux">0 %</div><div class="adn-label">Taux de conversion</div></div>
+      </div>
+
+      <!-- ── OBJECTIFS D'ACTIVITÉ ── -->
+      <div style="background:var(--k-surface); border:1px solid var(--k-border); border-radius:10px; padding:1rem 1.25rem; margin-bottom:1.5rem;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:.75rem;">
+          <h3 class="sub-heading" style="margin:0;">Suivi d'activité de prospection</h3>
+          <div style="font-size:11px; color:var(--k-muted);">Semaine du <span id="act-week-start"></span></div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:.75rem;">
+          <div style="text-align:center;">
+            <div style="font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--k-muted2); margin-bottom:4px;">Contacts ce jour</div>
+            <div style="font-size:24px; font-weight:600; color:var(--k-text);" id="act-today">0</div>
+            <div style="font-size:10px; color:var(--k-muted);">obj. 3-5/jour</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--k-muted2); margin-bottom:4px;">Cette semaine</div>
+            <div style="font-size:24px; font-weight:600;" id="act-week">0</div>
+            <div style="font-size:10px; color:var(--k-muted);">obj. 15-20/sem</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--k-muted2); margin-bottom:4px;">Ce mois</div>
+            <div style="font-size:24px; font-weight:600;" id="act-month">0</div>
+            <div style="font-size:10px; color:var(--k-muted);">obj. 60-80/mois</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--k-muted2); margin-bottom:4px;">RDV obtenus</div>
+            <div style="font-size:24px; font-weight:600; color:var(--k-orange);" id="act-rdv">0</div>
+            <div style="font-size:10px; color:var(--k-muted);">obj. 4-6/mois</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <div style="flex:1; background:var(--k-darker); border-radius:6px; height:6px; overflow:hidden;">
+            <div id="act-bar-week" style="height:100%; background:var(--k-orange); border-radius:6px; transition:width .3s; width:0%;"></div>
+          </div>
+          <span style="font-size:10px; color:var(--k-muted); min-width:50px; text-align:right;" id="act-bar-label">0 %</span>
+        </div>
+        <div style="font-size:10px; color:var(--k-muted); margin-top:4px;">Progression hebdomadaire vers l'objectif de 20 contacts</div>
+      </div>
+
+      <!-- ── FILTRES ET ACTIONS ── -->
+      <div style="display: flex; gap: 10px; margin-bottom: 1rem; flex-wrap: wrap; align-items:center;">
+        <button class="btn-primary" onclick="addProspect()">+ Ajouter un prospect</button>
+        <button class="btn-secondary" onclick="exportPipeline()">Exporter</button>
+        <div style="margin-left:auto; display:flex; gap:6px; align-items:center;">
+          <select id="pipe-filter-temp" onchange="renderPipeline()" style="background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:4px 8px; color:var(--k-text); font-size:11px; font-family:var(--font-body);">
+            <option value="">Toutes températures</option><option value="froid">Froid</option><option value="tiede">Tiède</option><option value="chaud">Chaud</option>
+          </select>
+          <label style="font-size:11px; color:var(--k-muted); display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="checkbox" id="pipe-show-lost" onchange="renderPipeline()" style="accent-color:var(--k-orange);"> Afficher « Pas intéressé »</label>
+        </div>
+      </div>
+
+      <!-- Pipeline Kanban -->
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 1.5rem;" id="pipeline-board">
+        <div>
+          <div style="font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--k-muted2); margin-bottom:8px; padding-left:4px;">&#9679; À contacter</div>
+          <div class="pipeline-col" id="pipe-contact" style="min-height:80px;"></div>
+        </div>
+        <div>
+          <div style="font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--k-orange); margin-bottom:8px; padding-left:4px;">&#9679; RDV planifié</div>
+          <div class="pipeline-col" id="pipe-rdv" style="min-height:80px;"></div>
+        </div>
+        <div>
+          <div style="font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--k-info); margin-bottom:8px; padding-left:4px;">&#9679; Proposition envoyée</div>
+          <div class="pipeline-col" id="pipe-proposition" style="min-height:80px;"></div>
+        </div>
+        <div>
+          <div style="font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--k-success); margin-bottom:8px; padding-left:4px;">&#9679; Gagné</div>
+          <div class="pipeline-col" id="pipe-gagne" style="min-height:80px;"></div>
+        </div>
+        <div id="pipe-lost-col" style="display:none;">
+          <div style="font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--k-muted2); margin-bottom:8px; padding-left:4px;">&#9679; Pas intéressé</div>
+          <div class="pipeline-col" id="pipe-perdu" style="min-height:80px;"></div>
+        </div>
+      </div>
+
+      <!-- Modal d'ajout (inline) -->
+      <div id="prospect-form" style="display:none; background:var(--k-surface); border:1px solid var(--k-border); border-radius:10px; padding:1.25rem; margin-bottom:1rem;">
+        <h3 class="sub-heading" style="margin-top:0;" id="prospect-form-title">Nouveau prospect</h3>
+        <input type="hidden" id="pp-edit-index" value="-1">
+        <div class="pitch-form" style="margin-bottom:1rem;">
+          <div class="form-row">
+            <div class="field-group">
+              <label>Entreprise *</label>
+              <input type="text" id="pp-entreprise" placeholder="Nom de l'entreprise">
+            </div>
+            <div class="field-group">
+              <label>Contact (dirigeant)</label>
+              <input type="text" id="pp-contact" placeholder="Prénom Nom">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field-group">
+              <label>Fonction recherchée</label>
+              <select id="pp-fonction">
+                <option value="DAF">DAF</option><option value="DRH">DRH</option><option value="Dir. Commercial">Dir. Commercial</option><option value="Dir. Marketing">Dir. Marketing</option><option value="DSI">DSI</option><option value="Dir. Achats">Dir. Achats</option><option value="Dir. Supply Chain">Dir. Supply Chain</option><option value="DG">DG</option><option value="Dir. Transformation">Dir. Transformation</option><option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Stade</label>
+              <select id="pp-stade">
+                <option value="contact">À contacter</option><option value="rdv">RDV planifié</option><option value="proposition">Proposition envoyée</option><option value="gagne">Gagné</option><option value="perdu">Pas intéressé</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field-group">
+              <label>Source du contact</label>
+              <select id="pp-source">
+                <option value="">—</option><option value="Réseau personnel">Réseau personnel</option><option value="LinkedIn">LinkedIn</option><option value="Prescription">Prescription</option><option value="Réseau Kairos">Réseau Kairos</option><option value="Événement">Événement / Salon</option><option value="Ancien client">Ancien client / collègue</option><option value="Démarchage">Démarchage direct</option><option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Taille entreprise</label>
+              <select id="pp-taille">
+                <option value="">—</option><option value="1-10">1-10 sal.</option><option value="10-50">10-50 sal.</option><option value="50-100">50-100 sal.</option><option value="100-250">100-250 sal.</option><option value="250+">250+ sal.</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field-group">
+              <label>Température</label>
+              <select id="pp-temperature">
+                <option value="froid">Froid — premier contact</option><option value="tiede">Tiède — intérêt exprimé</option><option value="chaud">Chaud — projet concret</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Montant potentiel mensuel (€ HT)</label>
+              <input type="number" id="pp-montant" placeholder="Ex : 5500" min="0" step="100">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field-group">
+              <label>Date de relance</label>
+              <input type="date" id="pp-relance">
+            </div>
+            <div class="field-group">
+              <label>Dernier contact</label>
+              <input type="date" id="pp-dernier-contact">
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Enjeu identifié</label>
+            <input type="text" id="pp-enjeu" placeholder="Ex : Structurer la fonction RH pour accompagner une croissance de 30%">
+          </div>
+          <div class="field-group">
+            <label>Notes</label>
+            <input type="text" id="pp-notes" placeholder="Prochaine action, contexte, remarques...">
+          </div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-primary" onclick="saveProspect()">Enregistrer</button>
+          <button class="btn-ghost" onclick="cancelProspect()">Annuler</button>
+        </div>
+      </div>
+
+      <div class="result-box" id="pipeline-export">
+        <div class="result-label">Export pipeline</div>
+        <div class="result-content" id="pipeline-export-content"></div>
+        <button class="copy-btn" onclick="copyText(document.getElementById('pipeline-export-content').textContent)">Copier</button>
+      </div>
+    </div>
+
+    <!-- PITCH GENERATOR -->
+    <div id="section-pitch" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Outil actionnable</div>
+        <h1 class="section-title">Générateur de pitch</h1>
+        <p class="section-subtitle">Renseignez vos infos — obtenez un pitch oral 90 secondes et une bio LinkedIn prêts à l'emploi.</p>
+      </div>
+      <div class="pitch-form">
+        <div class="form-row">
+          <div class="field-group">
+            <label>Votre prénom</label>
+            <input type="text" id="pitch-prenom" placeholder="Ex : Sophie">
+          </div>
+          <div class="field-group">
+            <label>Votre fonction</label>
+            <select id="pitch-fonction">
+              <option value="">Choisir...</option>
+              <option value="DAF">DAF — Direction Administrative et Financière</option>
+              <option value="DRH">DRH — Direction des Ressources Humaines</option>
+              <option value="Dir. Commercial">Directeur·rice Commercial·e</option>
+              <option value="Dir. Marketing">Directeur·rice Marketing</option>
+              <option value="DSI">DSI — Direction des Systèmes d'Information</option>
+              <option value="Dir. Achats">Directeur·rice des Achats</option>
+              <option value="Dir. Supply Chain">Directeur·rice Supply Chain & Industriel</option>
+              <option value="DG">Directeur·rice Général·e / DG Miroir</option>
+              <option value="Dir. Transformation">Directeur·rice de la Transformation</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Votre secteur d'expertise principal</label>
+          <input type="text" id="pitch-secteur" placeholder="Ex : industrie manufacturière, retail, services B2B...">
+        </div>
+        <div class="field-group">
+          <label>Votre principale valeur ajoutée (en 1 phrase)</label>
+          <input type="text" id="pitch-valeur" placeholder="Ex : j'ai restructuré 3 services RH en période de croissance rapide">
+        </div>
+        <div class="field-group">
+          <label>Un résultat concret de votre carrière</label>
+          <input type="text" id="pitch-resultat" placeholder="Ex : réduction du turnover de 35% en 18 mois chez un distributeur de 400 personnes">
+        </div>
+        <div class="form-row">
+          <div class="field-group">
+            <label>Zone géographique</label>
+            <input type="text" id="pitch-zone" placeholder="Ex : Alsace, Grand Est, Strasbourg">
+          </div>
+          <div class="field-group">
+            <label>Années d'expérience en direction</label>
+            <input type="text" id="pitch-xp" placeholder="Ex : 20">
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <button class="btn-primary" onclick="generatePitch('oral')" id="btn-oral">
+          <span>&#9654;</span> Pitch oral 90s
+        </button>
+        <button class="btn-secondary" onclick="generatePitch('linkedin')" id="btn-linkedin">
+          Résumé LinkedIn
+        </button>
+        <button class="btn-secondary" onclick="generatePitch('email')" id="btn-email">
+          Email de présentation
+        </button>
+      </div>
+      <div class="result-box" id="pitch-result">
+        <div class="result-label" id="pitch-result-label">Pitch oral 90 secondes</div>
+        <div class="result-content" id="pitch-result-content"></div>
+        <button class="copy-btn" onclick="copyResult()">Copier</button>
+      </div>
+    </div>
+
+    <!-- OBJECTIONS -->
+    <div id="section-objections" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Outil actionnable</div>
+        <h1 class="section-title">Réponses aux objections</h1>
+        <p class="section-subtitle">Les 8 objections les plus fréquentes en rendez-vous client — avec les bons arguments Kairos.</p>
+      </div>
+      <div class="highlight-info">
+        <strong>Rappel :</strong> le temps passé par les directeurs experts Kairos n'est pas comptabilisé. L'important, c'est la finalité et l'objectif. Gardez ce principe en tête face à chaque objection.
+      </div>
+      <div id="objections-list"></div>
+    </div>
+
+    <!-- STRATÉGIE LINKEDIN -->
+    <div id="section-linkedin" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Outil actionnable</div>
+        <h1 class="section-title">Stratégie LinkedIn</h1>
+        <p class="section-subtitle">Votre profil, votre visibilité, votre Social Selling Index — une stratégie complète pour faire de LinkedIn votre premier levier de prospection.</p>
+      </div>
+
+      <div class="highlight">
+        <strong>Règle d'or :</strong> sur LinkedIn, vous n'êtes pas un consultant. Vous êtes un directeur expert expérimenté qui a choisi d'exercer autrement. Votre ton est celui d'un pair, pas d'un prestataire. Vous êtes un collaborateur opérationnel chez vos clients.
+      </div>
+
+      <!-- ── SOCIAL SELLING INDEX ── -->
+      <h3 class="sub-heading">Social Selling Index (SSI)</h3>
+
+      <div class="highlight-info">
+        <strong>Votre SSI est un indicateur clé.</strong> LinkedIn attribue à chaque profil un score de 0 à 100 appelé Social Selling Index. Plus votre score est élevé, plus l'algorithme LinkedIn montre vos contenus et plus votre profil apparaît dans les recherches. En tant qu'associé Kairos, votre objectif est d'atteindre un SSI supérieur à 60 dans les 3 premiers mois.
+      </div>
+
+      <div style="text-align:center; margin-bottom: 1.5rem;">
+        <a href="https://www.linkedin.com/sales/ssi" target="_blank" rel="noopener" style="display:inline-block; background: var(--k-orange); color: #fff; padding: 12px 28px; border-radius: 8px; font-weight: 500; font-size: 14px; text-decoration: none; transition: opacity .2s;">Consultez votre SSI maintenant &rarr;</a>
+        <p style="font-size: 11.5px; color: var(--k-muted); margin-top: 8px;">Connectez-vous à LinkedIn puis cliquez sur ce lien pour voir votre score en temps réel.</p>
+      </div>
+
+      <div class="card-grid" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="card-title">Construire votre marque professionnelle</div>
+          <div class="card-desc">Complétez votre profil à 100%. Photo professionnelle, titre clair, section « À propos » rédigée, expériences détaillées. Un profil complet génère 21x plus de vues.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Trouver les bonnes personnes</div>
+          <div class="card-desc">Utilisez la recherche LinkedIn pour identifier les dirigeants de PME de votre zone. Connectez-vous avec des décideurs, pas seulement des pairs. Visez 500+ connexions qualifiées.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Échanger des informations</div>
+          <div class="card-desc">Publiez au moins 1 post par semaine. Partagez des articles pertinents avec votre avis. Commentez les publications de vos cibles. C'est le pilier le plus impactant sur votre SSI.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Établir des relations</div>
+          <div class="card-desc">Envoyez des messages personnalisés, pas des pitchs. Répondez aux commentaires sur vos posts. Engagez la conversation avant de proposer un échange. Construisez la confiance d'abord.</div>
+        </div>
+      </div>
+
+      <div class="result-box visible" style="margin-bottom: 2rem;">
+        <div class="result-label">Routine SSI — 15 min/jour pour faire monter votre score</div>
+        <div class="result-content"><strong>Matin (10 min) :</strong> Commentez 3 à 5 publications de dirigeants ou d'entreprises cibles. Acceptez les invitations pertinentes et envoyez 2 à 3 demandes de connexion personnalisées.
+
+<strong>Midi ou soir (5 min) :</strong> Répondez aux commentaires et messages reçus. Partagez un article ou rédigez un court post si c'est votre jour de publication.
+
+<strong>Chaque semaine :</strong> Vérifiez votre SSI et notez votre progression. Identifiez le pilier le plus faible et concentrez vos efforts dessus.</div>
+      </div>
+
+      <!-- ── STRATÉGIE DE COMMENTAIRES ── -->
+      <h3 class="sub-heading">La stratégie des commentaires — votre arme invisible</h3>
+
+      <div class="highlight">
+        <strong>Pourquoi commenter est plus puissant que publier ?</strong> Un bon commentaire vous rend visible auprès de l'audience de quelqu'un d'autre — sans avoir besoin de créer du contenu original. Chaque commentaire pertinent vous expose aux connexions du publieur. C'est du networking passif à grande échelle.
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: 1fr; gap: 12px; margin-bottom: 1.5rem;">
+        <div class="card" style="border-left: 3px solid var(--k-orange);">
+          <div class="card-title">Commenter les posts de vos entreprises cibles</div>
+          <div class="card-desc">Suivez les pages LinkedIn des entreprises que vous prospectez. Quand un dirigeant ou l'entreprise publie, commentez avec un point de vue expert. Ne pitchez pas — apportez de la valeur. Exemple : <em>« Point intéressant sur la structuration RH en croissance. Dans les PME que j'accompagne, on observe le même décalage entre la vitesse de recrutement et la capacité d'intégration. Le temps partagé est justement une réponse à cet entre-deux. »</em></div>
+        </div>
+        <div class="card" style="border-left: 3px solid var(--k-info);">
+          <div class="card-title">Commenter les posts de vos concurrents ou pairs</div>
+          <div class="card-desc">Cabinets de management de transition, consultants indépendants, autres réseaux... Commentez leurs publications avec intelligence. Vous vous positionnez comme un acteur du même écosystème, vous captez leur audience, et vous montrez votre expertise. Jamais d'attaque frontale — toujours un angle complémentaire ou nuancé. Exemple : <em>« Le management de transition répond bien à l'urgence. Ce qu'on constate aussi, c'est que beaucoup de PME ont besoin d'un accompagnement dans la durée, pas seulement en mode pompier. C'est ce qui m'a amené vers le temps partagé. »</em></div>
+        </div>
+        <div class="card" style="border-left: 3px solid var(--k-success);">
+          <div class="card-title">Commenter dans les groupes LinkedIn</div>
+          <div class="card-desc">Rejoignez les groupes de dirigeants de votre zone géographique, les groupes sectoriels de votre expertise, et les groupes de réseaux d'affaires (BNI, CJD, DCF, CPME...). Commentez régulièrement — les groupes sont des mines d'or de visibilité locale. Vous y trouverez des prescripteurs et des prospects directs. Chaque commentaire pertinent est une micro-démonstration de votre expertise.</div>
+        </div>
+      </div>
+
+      <div class="result-box visible" style="margin-bottom: 2rem;">
+        <div class="result-label">Les 5 règles d'un bon commentaire LinkedIn</div>
+        <div class="result-content"><strong>1. Apportez un point de vue, pas juste un « bravo ».</strong> Évitez les « Super post ! » ou « Très intéressant ». Ajoutez une réflexion, un exemple concret ou une nuance.
+
+<strong>2. Faites plus de 3 lignes.</strong> Les commentaires longs sont davantage mis en avant par l'algorithme LinkedIn. 3 à 6 lignes, c'est l'idéal.
+
+<strong>3. Posez une question ouverte.</strong> Un commentaire qui finit par une question génère des réponses — et donc plus de visibilité pour vous.
+
+<strong>4. Commentez dans la première heure.</strong> LinkedIn favorise les commentaires rapides. Être parmi les premiers commentateurs maximise votre exposition.
+
+<strong>5. Ne pitchez jamais dans un commentaire.</strong> Votre profil fait le travail commercial. Le commentaire, lui, doit montrer votre expertise et votre posture de pair.</div>
+      </div>
+
+      <h3 class="sub-heading">Groupes LinkedIn recommandés à rejoindre</h3>
+      <div class="card-grid" style="margin-bottom: 2rem;">
+        <div class="card">
+          <div class="card-title">Groupes géographiques</div>
+          <div class="card-desc">Recherchez « Dirigeants + [votre ville/région] », « Entrepreneurs + [département] », « Réseau économique + [territoire] ». Rejoignez 3 à 5 groupes actifs de votre zone de prospection.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Groupes sectoriels</div>
+          <div class="card-desc">Rejoignez les groupes liés à votre expertise métier (RH, Finance, SI, Industrie...) et à vos secteurs cibles. Vous y trouverez à la fois des pairs et des prospects.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Groupes de réseaux d'affaires</div>
+          <div class="card-desc">CJD, CPME, DCF, BNI, APM, Réseau Entreprendre... Ces groupes regorgent de prescripteurs potentiels — experts-comptables, avocats d'affaires, banquiers — qui orientent des dirigeants vers vous.</div>
+        </div>
+      </div>
+
+      <!-- ── KIT PROFIL J1 (existant) ── -->
+      <h3 class="sub-heading">Kit profil — Jour 1</h3>
+
+      <h4 style="font-family:var(--font-body); font-size:14px; font-weight:500; color:var(--k-text); margin-bottom:.5rem;">Votre titre LinkedIn</h4>
+      <div class="card-grid" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="card-title" style="margin-bottom: .5rem;">&#10060; À éviter</div>
+          <div class="card-desc" style="color: var(--k-muted2);">"Consultant RH indépendant"<br>"Freelance Direction Générale"<br>"Expert en transformation"</div>
+        </div>
+        <div class="card" style="border-color: rgba(232,84,26,0.25);">
+          <div class="card-title" style="margin-bottom: .5rem;">&#10003; À adopter</div>
+          <div class="card-desc">"Directrice RH à temps partagé · Associée Kairos · PME Grand Est"<br><br>"DAF externalisé pour dirigeants ambitieux · Réseau Kairos"</div>
+        </div>
+      </div>
+
+      <h4 style="font-family:var(--font-body); font-size:14px; font-weight:500; color:var(--k-text); margin-bottom:.5rem;">Votre section "À propos" — structure recommandée</h4>
+      <div class="result-box visible" style="margin-bottom: 1.5rem;">
+        <div class="result-label">Template À propos (à personnaliser)</div>
+        <div class="result-content">Après [X] ans de direction [fonction] en entreprise, j'ai choisi de mettre cette expérience au service des dirigeants de PME — autrement.
+
+Aujourd'hui, j'exerce comme [fonction] à temps partagé au sein du réseau Kairos. Concrètement : je rejoins le CODIR de 4 à 5 entreprises, je prends en main [domaine], et j'apporte des résultats réels — sans le coût et la rigidité d'un CDI de direction.
+
+Ce que j'ai appris en [X] ans : les PME ont les mêmes enjeux que les grandes entreprises. Elles n'ont juste pas toujours les ressources pour y répondre. C'est précisément là que j'interviens.
+
+Chez Kairos, le temps passé n'est pas comptabilisé. Ce qui compte, c'est la finalité et les résultats.
+
+&#128205; Zone : [géographie]
+&#128295; Secteurs : [secteurs]
+&#128233; Vous êtes dirigeant·e d'une PME avec un enjeu [fonction] ? Parlons-en.</div>
+        <button class="copy-btn" onclick="copyText(this.previousElementSibling.textContent)">Copier</button>
+      </div>
+
+      <h4 style="font-family:var(--font-body); font-size:14px; font-weight:500; color:var(--k-text); margin-bottom:.5rem;">Vos 3 posts de lancement</h4>
+      <div id="linkedin-posts"></div>
+    </div>
+
+    <!-- CALCULATEUR BUSINESS PLAN -->
+    <div id="section-calculateur" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Outil actionnable</div>
+        <h1 class="section-title">Calculateur Business Plan</h1>
+        <p class="section-subtitle">Simulez votre activité sur 12 mois pour préparer votre business plan. Ajustez les curseurs selon votre situation — les résultats se mettent à jour en temps réel.</p>
+      </div>
+
+      <div class="highlight-info">
+        <strong>Ce simulateur est indicatif.</strong> Il vous aide à visualiser votre trajectoire financière et à préparer votre business plan. Chaque situation est unique — utilisez-le comme point de départ, pas comme une vérité absolue.
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 2rem;">
+        <!-- Colonne gauche : paramètres -->
+        <div>
+          <h3 class="sub-heading" style="margin-top:0;">Vos paramètres</h3>
+
+          <div class="field-group" style="margin-bottom: 16px;">
+            <label>Tarif mensuel moyen par client (HT)</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <input type="range" id="bp-tarif" min="2000" max="10000" step="250" value="5500" oninput="updateBP()" style="flex:1; accent-color: var(--k-orange);">
+              <span id="bp-tarif-val" style="font-size:14px; font-weight:500; min-width:70px; text-align:right; color:var(--k-orange);">5 500 &euro;</span>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 16px;">
+            <label>Redevance mensuelle Kairos (HT)</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <input type="range" id="bp-redevance" min="500" max="3000" step="50" value="550" oninput="updateBP()" style="flex:1; accent-color: var(--k-orange);">
+              <span id="bp-redevance-val" style="font-size:14px; font-weight:500; min-width:70px; text-align:right; color:var(--k-text);">550 &euro;</span>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 16px;">
+            <label>Charges fixes mensuelles (assurance, comptable, coworking...)</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <input type="range" id="bp-charges" min="0" max="3000" step="50" value="500" oninput="updateBP()" style="flex:1; accent-color: var(--k-orange);">
+              <span id="bp-charges-val" style="font-size:14px; font-weight:500; min-width:70px; text-align:right; color:var(--k-text);">500 &euro;</span>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 16px;">
+            <label>Taux de charges sociales (%)</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <input type="range" id="bp-cotisations" min="0" max="50" step="1" value="22" oninput="updateBP()" style="flex:1; accent-color: var(--k-orange);">
+              <span id="bp-cotisations-val" style="font-size:14px; font-weight:500; min-width:70px; text-align:right; color:var(--k-text);">22 %</span>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 16px;">
+            <label>Revenu net mensuel souhaité (votre objectif personnel)</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <input type="range" id="bp-objectif" min="1000" max="15000" step="250" value="5000" oninput="updateBP()" style="flex:1; accent-color: var(--k-orange);">
+              <span id="bp-objectif-val" style="font-size:14px; font-weight:500; min-width:70px; text-align:right; color:var(--k-orange);">5 000 &euro;</span>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Montée en charge (nombre de clients par mois)</h3>
+          <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 8px;">
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M1</label><input type="number" id="bp-m1" min="0" max="8" value="0" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M2</label><input type="number" id="bp-m2" min="0" max="8" value="0" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M3</label><input type="number" id="bp-m3" min="0" max="8" value="1" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M4</label><input type="number" id="bp-m4" min="0" max="8" value="1" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M5</label><input type="number" id="bp-m5" min="0" max="8" value="2" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M6</label><input type="number" id="bp-m6" min="0" max="8" value="2" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 16px;">
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M7</label><input type="number" id="bp-m7" min="0" max="8" value="3" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M8</label><input type="number" id="bp-m8" min="0" max="8" value="3" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M9</label><input type="number" id="bp-m9" min="0" max="8" value="3" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M10</label><input type="number" id="bp-m10" min="0" max="8" value="4" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M11</label><input type="number" id="bp-m11" min="0" max="8" value="4" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+            <div style="text-align:center;"><label style="font-size:10px; text-transform:uppercase; color:var(--k-muted2); letter-spacing:.06em;">M12</label><input type="number" id="bp-m12" min="0" max="8" value="5" oninput="updateBP()" style="width:100%; background:var(--k-surface); border:1px solid var(--k-border); border-radius:6px; padding:6px 4px; color:var(--k-text); font-family:var(--font-body); font-size:14px; text-align:center; outline:none;"></div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : résultats -->
+        <div>
+          <h3 class="sub-heading" style="margin-top:0;">Vos résultats sur 12 mois</h3>
+          <div class="adn-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 12px;">
+            <div class="adn-card"><div class="adn-num" id="bp-ca-total">0 &euro;</div><div class="adn-label">CA total annuel HT</div></div>
+            <div class="adn-card"><div class="adn-num" id="bp-net-total" style="font-size:1.6rem;">0 &euro;</div><div class="adn-label">Revenu net estimé annuel</div></div>
+            <div class="adn-card"><div class="adn-num" id="bp-net-mensuel">0 &euro;</div><div class="adn-label">Revenu net moyen / mois</div></div>
+            <div class="adn-card" id="bp-objectif-card"><div class="adn-num" id="bp-mois-objectif">—</div><div class="adn-label">Mois où vous atteignez votre objectif</div></div>
+          </div>
+
+          <h3 class="sub-heading">Projection mois par mois</h3>
+          <!-- Graphique en barres -->
+          <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 12px;">
+            <div style="display: flex; align-items: flex-end; gap: 4px; height: 160px;" id="bp-chart"></div>
+            <div style="display: flex; gap: 4px; margin-top: 4px;" id="bp-chart-labels"></div>
+          </div>
+
+          <!-- Tableau détaillé -->
+          <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 10px; overflow: hidden;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--k-border);">
+                  <th style="padding: 8px 10px; text-align: left; color: var(--k-muted); font-weight: 400; font-size: 10px; text-transform: uppercase; letter-spacing: .06em;">Mois</th>
+                  <th style="padding: 8px 10px; text-align: right; color: var(--k-muted); font-weight: 400; font-size: 10px; text-transform: uppercase; letter-spacing: .06em;">Clients</th>
+                  <th style="padding: 8px 10px; text-align: right; color: var(--k-muted); font-weight: 400; font-size: 10px; text-transform: uppercase; letter-spacing: .06em;">CA HT</th>
+                  <th style="padding: 8px 10px; text-align: right; color: var(--k-muted); font-weight: 400; font-size: 10px; text-transform: uppercase; letter-spacing: .06em;">Charges</th>
+                  <th style="padding: 8px 10px; text-align: right; color: var(--k-muted); font-weight: 400; font-size: 10px; text-transform: uppercase; letter-spacing: .06em;">Net</th>
+                </tr>
+              </thead>
+              <tbody id="bp-table-body"></tbody>
+              <tfoot>
+                <tr style="border-top: 1px solid var(--k-border); font-weight: 500;">
+                  <td style="padding: 8px 10px; color: var(--k-text);">Total</td>
+                  <td style="padding: 8px 10px; text-align: right; color: var(--k-muted);">—</td>
+                  <td style="padding: 8px 10px; text-align: right; color: var(--k-text);" id="bp-total-ca-row">0</td>
+                  <td style="padding: 8px 10px; text-align: right; color: var(--k-text);" id="bp-total-charges-row">0</td>
+                  <td style="padding: 8px 10px; text-align: right;" id="bp-total-net-row">0</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn-primary" onclick="exportBP()">Exporter en texte</button>
+        <button class="btn-secondary" onclick="resetBP()">Réinitialiser</button>
+      </div>
+      <div class="result-box" id="bp-export-result">
+        <div class="result-label">Export Business Plan</div>
+        <div class="result-content" id="bp-export-content"></div>
+        <button class="copy-btn" onclick="copyText(document.getElementById('bp-export-content').textContent)">Copier</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ── STORAGE ──
+const STORAGE_KEY = 'kairos-onboard';
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) { return {}; }
+}
+function saveState(state) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+// ── NAVIGATION ──
+function showSection(id, navEl) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  navEl.classList.add('active');
+  // Mark as visited
+  const checkEl = document.getElementById('check-' + id);
+  if (checkEl && !checkEl.classList.contains('done')) {
+    checkEl.classList.add('done');
+    checkEl.textContent = '\u2713';
+    const state = loadState();
+    state['nav-' + id] = true;
+    saveState(state);
+    updateProgress();
+  }
+}
+
+function updateProgress() {
+  const total = 16;
+  const done = document.querySelectorAll('.nav-check.done').length;
+  document.getElementById('progress-pct').textContent = done + '/' + total;
+  document.getElementById('progress-fill').style.width = (done / total * 100) + '%';
+}
+
+// ── CHECKLIST ──
+function toggleCheck(el) {
+  const item = el.closest('.check-item');
+  if (!item) return;
+  item.classList.toggle('checked');
+  const box = item.querySelector('.check-box');
+  box.textContent = item.classList.contains('checked') ? '\u2713' : '';
+  // Persist
+  const key = item.getAttribute('data-key');
+  if (key) {
+    const state = loadState();
+    state['chk-' + key] = item.classList.contains('checked');
+    saveState(state);
+  }
+}
+
+function restoreChecklist() {
+  const state = loadState();
+  document.querySelectorAll('.check-item[data-key]').forEach(item => {
+    const key = item.getAttribute('data-key');
+    if (state['chk-' + key]) {
+      item.classList.add('checked');
+      item.querySelector('.check-box').textContent = '\u2713';
+    }
+  });
+  // Restore nav checks
+  document.querySelectorAll('.nav-check').forEach(el => {
+    const id = el.id.replace('check-', '');
+    if (state['nav-' + id]) {
+      el.classList.add('done');
+      el.textContent = '\u2713';
+    }
+  });
+}
+
+// ── PHASE STEPPER ──
+function showPhase(idx) {
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById('phase-' + i);
+    if (el) el.style.display = i === idx ? 'block' : 'none';
+  }
+  document.querySelectorAll('.phase-step').forEach((s, i) => {
+    s.classList.toggle('active-phase', i === idx);
+  });
+}
+
+// ── PITCH GENERATOR ──
+function generatePitch(type) {
+  const prenom = document.getElementById('pitch-prenom').value || 'Marie';
+  const fonction = document.getElementById('pitch-fonction').value || 'DRH';
+  const secteur = document.getElementById('pitch-secteur').value || 'industrie';
+  const valeur = document.getElementById('pitch-valeur').value || "j'ai structuré des fonctions RH en croissance";
+  const resultat = document.getElementById('pitch-resultat').value || 'réduit le turnover de 30% en 18 mois';
+  const zone = document.getElementById('pitch-zone').value || 'Grand Est';
+  const xp = document.getElementById('pitch-xp').value || '20';
+
+  const resultBox = document.getElementById('pitch-result');
+  const resultContent = document.getElementById('pitch-result-content');
+  const resultLabel = document.getElementById('pitch-result-label');
+
+  resultBox.classList.add('visible');
+
+  if (type === 'oral') {
+    resultLabel.textContent = '\u25b6  Pitch oral \u00b7 90 secondes';
+    resultContent.textContent = `Bonjour, je suis ${prenom}, ${fonction} à temps partagé au sein du réseau Kairos.
+
+Après ${xp} ans en direction ${fonction} en entreprise, j'ai choisi d'exercer autrement : directeur expert à temps partagé, intégré dans le CODIR de mes clients, pas en prestataire extérieur. Je connais les équipes, les enjeux, je m'inscris dans la durée.
+
+Mon terrain de jeu, c'est le secteur ${secteur}. ${valeur}. Résultat concret : ${resultat}.
+
+Ce que j'apporte à un dirigeant : l'expertise d'un ${fonction} de groupe, sans le coût ni la rigidité d'un CDI. Une présence réelle, des livrables concrets, un engagement sur les résultats — pas sur les jours passés. Chez Kairos, le temps n'est pas comptabilisé : ce qui compte, c'est la finalité.
+
+Je travaille sur ${zone}. Si vous connaissez un dirigeant avec un enjeu ${fonction} en ce moment, je suis disponible pour en parler.`;
+  } else if (type === 'linkedin') {
+    resultLabel.textContent = '\ud83d\udd17  Résumé LinkedIn \u00b7 À propos';
+    resultContent.textContent = `Après ${xp} ans de direction ${fonction} en entreprise, j'ai choisi de mettre cette expérience au service des dirigeants de PME — autrement.
+
+Aujourd'hui, j'exerce comme ${fonction} à temps partagé au sein du réseau Kairos. Concrètement : je rejoins le CODIR de 4 à 5 entreprises en ${secteur}, ${valeur}. Et j'apporte des résultats concrets — ${resultat}.
+
+Ce que j'ai appris : les PME ont les mêmes enjeux que les grandes entreprises. Elles n'ont juste pas toujours les ressources pour y répondre. C'est exactement là que j'interviens.
+
+Chez Kairos, le temps passé n'est pas comptabilisé. L'important, c'est la finalité et les résultats.
+
+\ud83d\udccd Zone : ${zone}
+\ud83d\udd27 Secteurs : ${secteur}
+\ud83d\udce9 Vous êtes dirigeant·e d'une PME avec un enjeu ${fonction} ? Parlons-en.`;
+  } else if (type === 'email') {
+    resultLabel.textContent = '\u2709\ufe0f  Email de présentation';
+    resultContent.textContent = `Objet : ${prenom} — ${fonction} à temps partagé pour PME · Réseau Kairos
+
+Bonjour,
+
+Je me permets de vous écrire car je pense que nous pourrions avoir des sujets en commun.
+
+Je suis ${prenom}, ${fonction} à temps partagé au sein du réseau Kairos. Après ${xp} ans en direction ${fonction}, j'accompagne aujourd'hui 4 à 5 dirigeants de PME en ${secteur} sur leur zone ${zone}.
+
+Le principe Kairos est simple : vous bénéficiez d'un directeur expert intégré dans votre CODIR, sous forme d'abonnement mensuel. Pas de jours facturés — le temps n'est pas comptabilisé, ce qui compte c'est les résultats.
+
+Ce que j'ai apporté récemment à mes clients : ${resultat}.
+
+Seriez-vous disponible pour un échange de 20 minutes ? Je serais ravi·e d'écouter vos enjeux actuels.
+
+Bien cordialement,
+${prenom}
+${fonction} à temps partagé · Réseau Kairos
+www.kairos.group`;
+  }
+}
+
+function copyResult() {
+  const text = document.getElementById('pitch-result-content').textContent;
+  copyText(text);
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    event.target.textContent = '\u2713 Copié';
+    setTimeout(() => event.target.textContent = 'Copier', 2000);
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    event.target.textContent = '\u2713 Copié';
+    setTimeout(() => event.target.textContent = 'Copier', 2000);
+  });
+}
+
+// ── OBJECTIONS ──
+const objections = [
+  {
+    q: "C'est trop cher \u2014 j'ai pas les moyens d'un directeur.",
+    tag: "Objection budget",
+    a: "C'est exactement l'inverse du problème. Un DRH ou DAF en CDI, c'est 80 à 150k\u20ac par an \u2014 charges comprises. Avec Kairos, vous avez un directeur expert expérimenté, présent au bon niveau, pour un abonnement mensuel maîtrisé. La question n'est pas \u00ab\u202fest-ce que je peux me l'offrir ?\u202f\u00bb mais \u00ab\u202fest-ce que je peux me permettre de ne pas l'avoir ?\u202f\u00bb"
+  },
+  {
+    q: "On gère déjà ça en interne, on n'a pas besoin de quelqu'un d'externe.",
+    tag: "Objection interne",
+    a: "Ce que vous gérez en interne, c'est souvent l'urgence. Ce qu'on apporte, c'est la hauteur de vue, la méthode et le recul d'un directeur qui a vu 30 situations similaires en " + "25 ans d'expérience en moyenne. On ne remplace pas vos équipes \u2014 on les pilote avec vous depuis votre CODIR."
+  },
+  {
+    q: "Je ne veux pas un consultant qui repart avec un PowerPoint.",
+    tag: "Objection consultants",
+    a: "Kairos, ce n'est pas du consulting. Pas de livrables vendus à l'heure, pas de rapport de 80 pages remis à l'équipe. On est dans votre CODIR, on connaît vos équipes par leur prénom, et on s'engage sur des résultats \u2014 pas sur du temps passé. Le temps n'est d'ailleurs pas comptabilisé chez Kairos : c'est notre différence fondamentale avec le conseil classique."
+  },
+  {
+    q: "Comment ça marche concrètement \u2014 vous êtes présent combien de jours ?",
+    tag: "Objection fonctionnement",
+    a: "Le modèle est sur abonnement mensuel fixe, pas à la journée. Le temps passé n'est pas comptabilisé \u2014 c'est une rupture totale avec le modèle classique du conseil. En pratique : une présence régulière adaptée aux besoins, plus une disponibilité téléphonique continue. Ce qui compte, ce ne sont pas les jours \u2014 c'est ce qu'on accomplit ensemble."
+  },
+  {
+    q: "On est trop petit pour avoir besoin de ça.",
+    tag: "Objection taille",
+    a: "Les PME et PMI sont précisément notre cœur de cible. Ce sont les entreprises qui ont les enjeux d'une grande structure \u2014 croissance, recrutement, restructuration, digitalisation \u2014 sans les ressources d'un grand groupe. Avec plus de 150 entreprises accompagnées et plus de 100 missions en cours, Kairos a prouvé que c'est exactement là où l'impact est le plus fort."
+  },
+  {
+    q: "Vous ne connaissez pas notre secteur.",
+    tag: "Objection secteur",
+    a: "La plupart des enjeux de direction sont transversaux aux secteurs : structurer une équipe, piloter la trésorerie, construire une politique commerciale, gérer un conflit social. Ce que j'apporte, c'est de l'expérience managériale profonde \u2014 25 ans en moyenne dans le réseau \u2014 pas une spécialisation sectorielle. Et j'apprends votre métier vite."
+  },
+  {
+    q: "Qu'est-ce que c'est Kairos exactement ?",
+    tag: "Objection notoriété",
+    a: "Kairos est un réseau national de 40 directeurs experts \u2014 DAF, DRH, Directeurs Commerciaux, Marketing, DSI, Supply Chain, Achats, DG et Transformation \u2014 qui exercent à temps partagé pour les PME, PMI et start-ups. Le réseau a accompagné plus de 150 entreprises et vise une présence dans 70 villes françaises. Kairos est aussi le 1er réseau de direction à temps partagé à avoir rejoint la Communauté LUCIE, un engagement fort en faveur de la RSE."
+  },
+  {
+    q: "On a déjà un cabinet RH / expert-comptable qui s'en occupe.",
+    tag: "Objection prestataire existant",
+    a: "Votre expert-comptable vous garantit la conformité. Votre cabinet RH vous accompagne sur des missions ponctuelles. Ce que j'apporte en plus : une direction opérationnelle, une vision stratégique, une présence continue dans votre CODIR. Nos directeurs experts sont aussi impliqués qu'un salarié intégré et bien plus qu'un consultant présent pour un projet défini. Ce sont trois rôles différents \u2014 pas concurrents, complémentaires."
+  }
+];
+
+function buildObjections() {
+  const container = document.getElementById('objections-list');
+  objections.forEach((obj, i) => {
+    const div = document.createElement('div');
+    div.className = 'objection-item';
+    div.innerHTML = `
+      <div class="objection-q" onclick="toggleObj(this.parentElement)">
+        <span>${obj.q}</span>
+        <span class="objection-arrow">\u25b6</span>
+      </div>
+      <div class="objection-a">
+        <div class="objection-a-inner">
+          <span class="obj-tag">${obj.tag}</span>
+          <p>${obj.a}</p>
+          <button class="copy-btn" onclick="event.stopPropagation(); copyText('${obj.a.replace(/'/g, "\\'")}')">Copier la réponse</button>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function toggleObj(item) {
+  item.classList.toggle('open');
+}
+
+// ── LINKEDIN POSTS ──
+const posts = [
+  {
+    num: "Post 1 \u00b7 Lancement",
+    titre: "J'ai fait un choix que je n'aurais pas imaginé il y a 2 ans.",
+    contenu: `Apr\u00e8s [X] ans comme [fonction] dans des entreprises de [taille], j'aurais pu continuer sur le m\u00eame chemin.
+
+J'ai choisi autrement.
+
+Aujourd'hui, je suis [fonction] \u00e0 temps partag\u00e9 \u2014 associ\u00e9\u00b7e au r\u00e9seau Kairos. Je travaille avec 4 \u00e0 5 dirigeants de PME simultan\u00e9ment, en m'impliquant vraiment dans leur CODIR.
+
+Pas de mission de 3 semaines. Pas de rapport remis et adieu.
+Une pr\u00e9sence r\u00e9elle, des r\u00e9sultats concrets, dans la dur\u00e9e.
+
+Et chez Kairos, le temps pass\u00e9 n'est pas comptabilis\u00e9. Ce qui compte, c'est la finalit\u00e9 et les r\u00e9sultats.
+
+\ud83d\udccd Je cherche des dirigeants sur [zone] avec un enjeu [fonction]. Vous en connaissez ? Je suis en DM.`
+  },
+  {
+    num: "Post 2 \u00b7 Expertise",
+    titre: "La chose que j'ai apprise en [X] ans de direction et que personne ne dit vraiment.",
+    contenu: `Ce n'est pas la technique qui fait la diff\u00e9rence.
+
+Les [fonctions] qui transforment vraiment les organisations ne sont pas ceux qui connaissent le mieux les process ou les outils.
+
+Ce sont ceux qui lisent les non-dits, qui savent quand forcer et quand laisser du temps, qui transforment une r\u00e9union CODIR tendue en d\u00e9cision partag\u00e9e.
+
+C'est \u00e7a que j'apporte \u00e0 mes clients PME aujourd'hui, en tant que [fonction] \u00e0 temps partag\u00e9 avec le r\u00e9seau Kairos \u2014 un r\u00e9seau de 40 directeurs experts qui ont en moyenne 25 ans d'exp\u00e9rience.
+
+[Un exemple concret de votre carri\u00e8re \u2014 2 lignes max]
+
+R\u00e9sultat : [r\u00e9sultat chiffr\u00e9 si possible].
+
+Vous dirigez une PME avec un enjeu similaire ? Parlons-en.`
+  },
+  {
+    num: "Post 3 \u00b7 Conviction",
+    titre: "Non, une PME de 50 salariés n'a pas besoin d'un [fonction] à temps plein.",
+    contenu: `Elle a besoin d'un directeur expert qui conna\u00eet son m\u00e9tier, qui s'implique vraiment, et qui s'engage sur des r\u00e9sultats.
+
+Pas sur des jours factur\u00e9s.
+
+C'est exactement le mod\u00e8le que j'ai rejoint en int\u00e9grant le r\u00e9seau Kairos \u2014 1er r\u00e9seau de direction \u00e0 temps partag\u00e9 labellis\u00e9 Communaut\u00e9 LUCIE pour son engagement RSE.
+
+Je suis [fonction] \u00e0 temps partag\u00e9 pour plusieurs PME en [zone]. Je rejoins leur CODIR. Je prends en main [domaine]. Je reste sur la dur\u00e9e.
+
+Les PME que j'accompagne ont toutes le m\u00eame point commun : elles avaient les enjeux d'une grande entreprise, sans les ressources pour y r\u00e9pondre.
+
+Maintenant elles ont les deux.
+
+[Votre secteur de pr\u00e9dilection] \u00b7 [Votre zone] \u00b7 R\u00e9seau Kairos
+\ud83d\udce9 En DM si vous voulez qu'on en parle.`
+  }
+];
+
+function buildLinkedinPosts() {
+  const container = document.getElementById('linkedin-posts');
+  posts.forEach(post => {
+    const div = document.createElement('div');
+    div.className = 'objection-item';
+    div.innerHTML = `
+      <div class="objection-q" onclick="toggleObj(this.parentElement)">
+        <span>${post.num} \u00b7 <em style="color:var(--k-muted);font-style:italic">${post.titre}</em></span>
+        <span class="objection-arrow">\u25b6</span>
+      </div>
+      <div class="objection-a">
+        <div class="objection-a-inner">
+          <div class="result-content" style="font-size:13px;white-space:pre-wrap;color:var(--k-text)">${post.contenu}</div>
+          <button class="copy-btn" onclick="event.stopPropagation(); copyText(this.previousElementSibling.textContent)">Copier</button>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+// ── CHECKLIST DELEGATION ──
+document.addEventListener('click', function(e) {
+  const item = e.target.closest('.check-item');
+  if (item && !e.target.closest('.copy-btn')) toggleCheck(item);
+});
+
+// ── NAVIGATION RACCOURCI CARTES ──
+function goTo(id) {
+  const navItem = [...document.querySelectorAll('.nav-item')].find(el => {
+    return el.getAttribute('onclick') && el.getAttribute('onclick').includes("'" + id + "'");
+  });
+  if (navItem) navItem.click();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── CALCULATEUR BUSINESS PLAN ──
+function fmt(n) {
+  return Math.round(n).toLocaleString('fr-FR');
+}
+
+function updateBP() {
+  const tarif = +document.getElementById('bp-tarif').value;
+  const redevance = +document.getElementById('bp-redevance').value;
+  const charges = +document.getElementById('bp-charges').value;
+  const cotPct = +document.getElementById('bp-cotisations').value / 100;
+  const objectif = +document.getElementById('bp-objectif').value;
+
+  // Update displayed values
+  document.getElementById('bp-tarif-val').innerHTML = fmt(tarif) + ' &euro;';
+  document.getElementById('bp-redevance-val').innerHTML = fmt(redevance) + ' &euro;';
+  document.getElementById('bp-charges-val').innerHTML = fmt(charges) + ' &euro;';
+  document.getElementById('bp-cotisations-val').textContent = Math.round(cotPct * 100) + ' %';
+  document.getElementById('bp-objectif-val').innerHTML = fmt(objectif) + ' &euro;';
+
+  let totalCA = 0, totalCharges = 0, totalNet = 0;
+  let moisObjectif = null;
+  const nets = [];
+  const clients = [];
+  const tbody = document.getElementById('bp-table-body');
+  tbody.innerHTML = '';
+
+  for (let m = 1; m <= 12; m++) {
+    const nb = +(document.getElementById('bp-m' + m).value || 0);
+    clients.push(nb);
+    const ca = nb * tarif;
+    const cotisations = ca * cotPct;
+    const totalChargesMois = redevance + charges + cotisations;
+    const net = ca - totalChargesMois;
+    nets.push(net);
+    totalCA += ca;
+    totalCharges += totalChargesMois;
+    totalNet += net;
+
+    if (net >= objectif && moisObjectif === null) moisObjectif = m;
+
+    const color = net >= 0 ? 'var(--k-success)' : '#e74c3c';
+    const tr = document.createElement('tr');
+    tr.style.borderBottom = '1px solid var(--k-border)';
+    tr.innerHTML = `
+      <td style="padding:6px 10px; color:var(--k-muted);">M${m}</td>
+      <td style="padding:6px 10px; text-align:right; color:var(--k-text);">${nb}</td>
+      <td style="padding:6px 10px; text-align:right; color:var(--k-text);">${fmt(ca)} \u20ac</td>
+      <td style="padding:6px 10px; text-align:right; color:var(--k-muted);">${fmt(totalChargesMois)} \u20ac</td>
+      <td style="padding:6px 10px; text-align:right; color:${color}; font-weight:500;">${net >= 0 ? '+' : ''}${fmt(net)} \u20ac</td>`;
+    tbody.appendChild(tr);
+  }
+
+  // Totals
+  document.getElementById('bp-ca-total').innerHTML = fmt(totalCA) + ' &euro;';
+  document.getElementById('bp-net-total').innerHTML = fmt(totalNet) + ' &euro;';
+  document.getElementById('bp-net-total').style.color = totalNet >= 0 ? 'var(--k-success)' : '#e74c3c';
+  document.getElementById('bp-net-mensuel').innerHTML = fmt(totalNet / 12) + ' &euro;';
+  document.getElementById('bp-net-mensuel').style.color = totalNet >= 0 ? 'var(--k-success)' : '#e74c3c';
+  document.getElementById('bp-mois-objectif').textContent = moisObjectif ? 'M' + moisObjectif : '\u2014';
+  document.getElementById('bp-objectif-card').style.borderColor = moisObjectif ? 'rgba(46,204,113,0.25)' : 'var(--k-border)';
+
+  // Table footer
+  const netColor = totalNet >= 0 ? 'var(--k-success)' : '#e74c3c';
+  document.getElementById('bp-total-ca-row').innerHTML = fmt(totalCA) + ' \u20ac';
+  document.getElementById('bp-total-charges-row').innerHTML = fmt(totalCharges) + ' \u20ac';
+  document.getElementById('bp-total-net-row').innerHTML = (totalNet >= 0 ? '+' : '') + fmt(totalNet) + ' \u20ac';
+  document.getElementById('bp-total-net-row').style.color = netColor;
+
+  // Chart
+  const chart = document.getElementById('bp-chart');
+  const labels = document.getElementById('bp-chart-labels');
+  chart.innerHTML = '';
+  labels.innerHTML = '';
+  const maxAbs = Math.max(...nets.map(Math.abs), 1);
+  nets.forEach((net, i) => {
+    const pct = Math.abs(net) / maxAbs * 100;
+    const isObj = net >= objectif;
+    const bar = document.createElement('div');
+    bar.style.cssText = `flex:1; border-radius:4px 4px 0 0; min-height:4px; height:${Math.max(pct, 3)}%; transition:height .3s; position:relative;`;
+    bar.style.background = net < 0 ? '#e74c3c' : (isObj ? 'var(--k-success)' : 'var(--k-orange)');
+    if (net < 0) {
+      bar.style.borderRadius = '0 0 4px 4px';
+      bar.style.alignSelf = 'flex-start';
+      bar.style.marginTop = 'auto';
+    }
+    // Tooltip
+    bar.title = 'M' + (i + 1) + ' : ' + (net >= 0 ? '+' : '') + fmt(net) + ' \u20ac net (' + clients[i] + ' client' + (clients[i] > 1 ? 's' : '') + ')';
+    chart.appendChild(bar);
+
+    const lbl = document.createElement('div');
+    lbl.style.cssText = 'flex:1; text-align:center; font-size:9px; color:var(--k-muted2);';
+    lbl.textContent = 'M' + (i + 1);
+    labels.appendChild(lbl);
+  });
+}
+
+function resetBP() {
+  document.getElementById('bp-tarif').value = 5500;
+  document.getElementById('bp-redevance').value = 550;
+  document.getElementById('bp-charges').value = 500;
+  document.getElementById('bp-cotisations').value = 22;
+  document.getElementById('bp-objectif').value = 5000;
+  const defaults = [0,0,1,1,2,2,3,3,3,4,4,5];
+  for (let i = 1; i <= 12; i++) {
+    document.getElementById('bp-m' + i).value = defaults[i - 1];
+  }
+  document.getElementById('bp-export-result').classList.remove('visible');
+  updateBP();
+}
+
+function exportBP() {
+  const tarif = +document.getElementById('bp-tarif').value;
+  const redevance = +document.getElementById('bp-redevance').value;
+  const charges = +document.getElementById('bp-charges').value;
+  const cotPct = +document.getElementById('bp-cotisations').value;
+  const objectif = +document.getElementById('bp-objectif').value;
+
+  let lines = [];
+  lines.push('BUSINESS PLAN \u2014 SIMULATION KAIROS');
+  lines.push('=' .repeat(40));
+  lines.push('');
+  lines.push('Param\u00e8tres :');
+  lines.push('  Tarif mensuel / client : ' + fmt(tarif) + ' \u20ac HT');
+  lines.push('  Redevance Kairos : ' + fmt(redevance) + ' \u20ac / mois');
+  lines.push('  Charges fixes : ' + fmt(charges) + ' \u20ac / mois');
+  lines.push('  Taux cotisations : ' + cotPct + ' %');
+  lines.push('  Objectif revenu net : ' + fmt(objectif) + ' \u20ac / mois');
+  lines.push('');
+  lines.push('Projection sur 12 mois :');
+  lines.push('-'.repeat(55));
+  lines.push('Mois  Clients  CA HT        Charges      Net');
+  lines.push('-'.repeat(55));
+
+  let totalCA = 0, totalCharges2 = 0, totalNet = 0;
+  for (let m = 1; m <= 12; m++) {
+    const nb = +(document.getElementById('bp-m' + m).value || 0);
+    const ca = nb * tarif;
+    const cot = ca * cotPct / 100;
+    const ch = redevance + charges + cot;
+    const net = ca - ch;
+    totalCA += ca; totalCharges2 += ch; totalNet += net;
+    const mStr = ('M' + m).padEnd(6);
+    const nbStr = String(nb).padEnd(9);
+    const caStr = (fmt(ca) + ' \u20ac').padStart(12);
+    const chStr = (fmt(ch) + ' \u20ac').padStart(12);
+    const netStr = ((net >= 0 ? '+' : '') + fmt(net) + ' \u20ac').padStart(12);
+    lines.push(mStr + nbStr + caStr + chStr + netStr);
+  }
+  lines.push('-'.repeat(55));
+  lines.push('TOTAL'.padEnd(15) + (fmt(totalCA) + ' \u20ac').padStart(12) + (fmt(totalCharges2) + ' \u20ac').padStart(12) + ((totalNet >= 0 ? '+' : '') + fmt(totalNet) + ' \u20ac').padStart(12));
+  lines.push('');
+  lines.push('Revenu net moyen mensuel : ' + fmt(totalNet / 12) + ' \u20ac');
+  lines.push('');
+  lines.push('\u26a0 Ce document est une simulation indicative. \u00c0 affiner selon votre situation personnelle.');
+
+  const box = document.getElementById('bp-export-result');
+  document.getElementById('bp-export-content').textContent = lines.join('\n');
+  box.classList.add('visible');
+}
+
+// ── TEMPLATES DE MESSAGES ──
+const templates = [
+  {
+    num: "Cercle 1",
+    titre: "Reconnexion avec un ancien contact",
+    contenu: `Bonjour [Pr\u00e9nom],
+
+J'esp\u00e8re que tu vas bien. \u00c7a fait un moment qu'on ne s'est pas parl\u00e9 et je voulais reprendre contact.
+
+De mon c\u00f4t\u00e9, j'ai pris un virage que je n'aurais pas imagin\u00e9 il y a quelques ann\u00e9es : j'exerce d\u00e9sormais comme [fonction] \u00e0 temps partag\u00e9 pour des PME, au sein du r\u00e9seau Kairos. Concr\u00e8tement, je rejoins le CODIR de plusieurs entreprises en parall\u00e8le pour les aider sur leurs enjeux [fonction].
+
+J'adorerais qu'on prenne un caf\u00e9 pour se raconter nos actualit\u00e9s. Tu aurais un cr\u00e9neau dans les 2 prochaines semaines ?
+
+\u00c0 bient\u00f4t,
+[Votre pr\u00e9nom]`
+  },
+  {
+    num: "Cercle 1",
+    titre: "Demande de recommandation",
+    contenu: `Bonjour [Pr\u00e9nom],
+
+Merci encore pour notre \u00e9change la semaine derni\u00e8re, c'\u00e9tait tr\u00e8s enrichissant.
+
+Je me permets une petite question : dans tes contacts, est-ce que tu connais des dirigeants de PME qui pourraient avoir un enjeu [fonction] en ce moment ? Je ne cherche pas \u00e0 vendre quoi que ce soit — juste \u00e0 \u00e9changer et comprendre leurs probl\u00e9matiques.
+
+Si un nom te vient, je serais ravi\u00b7e que tu nous mettes en contact. Et bien s\u00fbr, si je peux t'aider sur quoi que ce soit de mon c\u00f4t\u00e9, n'h\u00e9site pas.
+
+Merci et \u00e0 bient\u00f4t,
+[Votre pr\u00e9nom]`
+  },
+  {
+    num: "Cercle 2",
+    titre: "Prise de contact avec un prescripteur",
+    contenu: `Bonjour [Pr\u00e9nom],
+
+Je suis [Votre pr\u00e9nom], [fonction] \u00e0 temps partag\u00e9 au sein du r\u00e9seau Kairos. J'accompagne des dirigeants de PME en [zone] sur leurs enjeux [domaine].
+
+Je vous contacte car nos m\u00e9tiers sont compl\u00e9mentaires : vous \u00eates au c\u0153ur de la vie des PME en tant que [expert-comptable / avocat / banquier], et mes clients ont souvent besoin de votre expertise aussi.
+
+J'aimerais beaucoup vous rencontrer pour \u00e9changer sur nos pratiques respectives et voir comment nous pourrions nous apporter mutuellement. Un caf\u00e9 ou un d\u00e9jeuner dans les prochaines semaines ?
+
+Bien cordialement,
+[Votre pr\u00e9nom] \u2014 [Fonction] \u00e0 temps partag\u00e9 \u00b7 R\u00e9seau Kairos`
+  },
+  {
+    num: "Cercle 3",
+    titre: "Approche LinkedIn d'un dirigeant",
+    contenu: `Bonjour [Pr\u00e9nom],
+
+J'ai vu votre post sur [sujet] \u2014 tr\u00e8s int\u00e9ressant, particuli\u00e8rement le point sur [d\u00e9tail pr\u00e9cis].
+
+J'accompagne des dirigeants de PME en [zone] en tant que [fonction] \u00e0 temps partag\u00e9 (r\u00e9seau Kairos). Je me retrouve dans plusieurs des enjeux que vous \u00e9voquez.
+
+Seriez-vous ouvert \u00e0 un \u00e9change de 20 minutes ? Pas de pitch, juste un \u00e9change entre pairs sur des sujets qui nous concernent tous les deux.
+
+Bien \u00e0 vous,
+[Votre pr\u00e9nom]`
+  },
+  {
+    num: "Suivi",
+    titre: "Synthèse post-RDV de découverte",
+    contenu: `Objet : Suite \u00e0 notre \u00e9change \u2014 synth\u00e8se et prochaine \u00e9tape
+
+Bonjour [Pr\u00e9nom],
+
+Merci pour le temps que vous m'avez accord\u00e9 [aujourd'hui / hier]. J'ai beaucoup appr\u00e9ci\u00e9 notre \u00e9change.
+
+Si je r\u00e9sume ce que j'ai compris de vos enjeux :
+\u2022 [Enjeu 1 reformul\u00e9]
+\u2022 [Enjeu 2 reformul\u00e9]
+\u2022 [Cons\u00e9quence si non r\u00e9solu]
+
+Ce sont des sujets sur lesquels j'ai une exp\u00e9rience directe, notamment [exemple bref].
+
+Comme convenu, je vous propose qu'on se revoie [date propos\u00e9e] pour que je vous pr\u00e9sente comment j'aborderais concr\u00e8tement ces enjeux dans votre contexte.
+
+Est-ce que ce cr\u00e9neau vous convient ?
+
+Bien cordialement,
+[Votre pr\u00e9nom] \u2014 [Fonction] \u00e0 temps partag\u00e9 \u00b7 R\u00e9seau Kairos`
+  },
+  {
+    num: "Suivi",
+    titre: "Relance après proposition (J+5)",
+    contenu: `Objet : Suite \u00e0 ma proposition \u2014 [Entreprise]
+
+Bonjour [Pr\u00e9nom],
+
+Je reviens vers vous concernant la proposition que je vous ai adress\u00e9e [date]. Avez-vous eu le temps d'en prendre connaissance ?
+
+Je reste disponible pour en discuter, r\u00e9pondre \u00e0 vos questions ou ajuster certains points si n\u00e9cessaire. Un appel de 15 minutes cette semaine ?
+
+Bien cordialement,
+[Votre pr\u00e9nom]`
+  },
+  {
+    num: "Suivi",
+    titre: "Relance douce après silence (J+15)",
+    contenu: `Bonjour [Pr\u00e9nom],
+
+Je me permets de revenir vers vous \u2014 je comprends tout \u00e0 fait que ce ne soit pas le bon moment.
+
+Si le timing n'est pas le bon actuellement, pas de probl\u00e8me du tout. Je pr\u00e9f\u00e8re que vous me disiez franchement o\u00f9 vous en \u00eates plut\u00f4t que de vous relancer inutilement.
+
+Et si le sujet reste d'actualit\u00e9, je suis disponible pour en reparler quand vous le souhaitez.
+
+Bonne semaine,
+[Votre pr\u00e9nom]`
+  },
+  {
+    num: "Événement",
+    titre: "Message post-networking",
+    contenu: `Bonjour [Pr\u00e9nom],
+
+Ravi\u00b7e d'avoir fait votre connaissance \u00e0 [nom de l'\u00e9v\u00e9nement] [hier / la semaine derni\u00e8re]. Notre \u00e9change sur [sujet] m'a beaucoup int\u00e9ress\u00e9\u00b7e.
+
+Je suis [fonction] \u00e0 temps partag\u00e9 au sein du r\u00e9seau Kairos \u2014 j'accompagne des dirigeants de PME en [zone] sur leurs enjeux [domaine].
+
+Seriez-vous ouvert\u00b7e \u00e0 ce qu'on prolonge cet \u00e9change autour d'un caf\u00e9 ?
+
+\u00c0 bient\u00f4t,
+[Votre pr\u00e9nom]`
+  }
+];
+
+function buildTemplates() {
+  const container = document.getElementById('templates-list');
+  templates.forEach(tpl => {
+    const div = document.createElement('div');
+    div.className = 'objection-item';
+    div.innerHTML = `
+      <div class="objection-q" onclick="toggleObj(this.parentElement)">
+        <span><span class="obj-tag" style="margin:0;margin-right:8px;">${tpl.num}</span> ${tpl.titre}</span>
+        <span class="objection-arrow">\u25b6</span>
+      </div>
+      <div class="objection-a">
+        <div class="objection-a-inner" style="padding-top:.75rem;">
+          <div class="result-content" style="font-size:13px;white-space:pre-wrap;color:var(--k-text)">${tpl.contenu}</div>
+          <button class="copy-btn" onclick="event.stopPropagation(); copyText(this.previousElementSibling.textContent)">Copier</button>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+// ── PIPELINE TRACKER ──
+const PIPE_KEY = 'kairos-pipeline';
+const ACT_KEY = 'kairos-activity';
+function loadPipeline() { try { return JSON.parse(localStorage.getItem(PIPE_KEY)) || []; } catch(e) { return []; } }
+function savePipeline(data) { try { localStorage.setItem(PIPE_KEY, JSON.stringify(data)); } catch(e) {} }
+function loadActivity() { try { return JSON.parse(localStorage.getItem(ACT_KEY)) || []; } catch(e) { return []; } }
+function saveActivity(data) { try { localStorage.setItem(ACT_KEY, JSON.stringify(data)); } catch(e) {} }
+function logActivity(type) {
+  const log = loadActivity();
+  log.push({ type: type, date: new Date().toISOString().slice(0,10) });
+  saveActivity(log);
+}
+function todayStr() { return new Date().toISOString().slice(0,10); }
+function getWeekStart(d) {
+  const dt = new Date(d); const day = dt.getDay(); const diff = dt.getDate() - day + (day === 0 ? -6 : 1);
+  return new Date(dt.setDate(diff)).toISOString().slice(0,10);
+}
+function getMonthStr(d) { return d.slice(0,7); }
+
+function tempDot(t) {
+  const colors = { froid: '#3498DB', tiede: '#F39C12', chaud: '#E8541A' };
+  const labels = { froid: 'Froid', tiede: 'Tiède', chaud: 'Chaud' };
+  return '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+(colors[t]||'#5C5A57')+';margin-right:4px;" title="'+(labels[t]||'')+'"></span>';
+}
+
+function renderDashboard() {
+  const data = loadPipeline();
+  const actifs = data.filter(p => p.stade !== 'perdu' && p.stade !== 'gagne');
+  const gagnes = data.filter(p => p.stade === 'gagne');
+  const totalCA = actifs.reduce((s, p) => s + (parseInt(p.montant) || 0), 0);
+  const today = todayStr();
+  const weekStart = getWeekStart(today);
+  const endOfWeek = new Date(weekStart);
+  endOfWeek.setDate(endOfWeek.getDate() + 6);
+  const endStr = endOfWeek.toISOString().slice(0,10);
+  const relances = data.filter(p => p.dateRelance && p.dateRelance >= today && p.dateRelance <= endStr && p.stade !== 'perdu' && p.stade !== 'gagne');
+  const totalProspected = data.filter(p => p.stade !== 'perdu').length;
+  const taux = totalProspected > 0 ? Math.round((gagnes.length / totalProspected) * 100) : 0;
+
+  document.getElementById('dash-actifs').textContent = actifs.length;
+  document.getElementById('dash-ca').textContent = totalCA.toLocaleString('fr-FR') + ' €/mois';
+  document.getElementById('dash-relances').textContent = relances.length;
+  document.getElementById('dash-gagnes').textContent = gagnes.length;
+  document.getElementById('dash-taux').textContent = taux + ' %';
+
+  // Activity tracker
+  const log = loadActivity();
+  const todayCount = log.filter(l => l.date === today && l.type === 'contact').length;
+  const weekCount = log.filter(l => l.date >= weekStart && l.type === 'contact').length;
+  const monthStr = getMonthStr(today);
+  const monthCount = log.filter(l => getMonthStr(l.date) === monthStr && l.type === 'contact').length;
+  const rdvCount = log.filter(l => getMonthStr(l.date) === monthStr && l.type === 'rdv').length;
+
+  document.getElementById('act-today').textContent = todayCount;
+  document.getElementById('act-today').style.color = todayCount >= 3 ? 'var(--k-success)' : todayCount > 0 ? 'var(--k-warning)' : 'var(--k-text)';
+  document.getElementById('act-week').textContent = weekCount;
+  document.getElementById('act-week').style.color = weekCount >= 15 ? 'var(--k-success)' : weekCount >= 8 ? 'var(--k-warning)' : 'var(--k-text)';
+  document.getElementById('act-month').textContent = monthCount;
+  document.getElementById('act-month').style.color = monthCount >= 60 ? 'var(--k-success)' : monthCount >= 30 ? 'var(--k-warning)' : 'var(--k-text)';
+  document.getElementById('act-rdv').textContent = rdvCount;
+
+  const pct = Math.min(100, Math.round((weekCount / 20) * 100));
+  document.getElementById('act-bar-week').style.width = pct + '%';
+  document.getElementById('act-bar-week').style.background = pct >= 75 ? 'var(--k-success)' : pct >= 40 ? 'var(--k-warning)' : 'var(--k-orange)';
+  document.getElementById('act-bar-label').textContent = pct + ' %';
+
+  // Week start label
+  const ws = new Date(weekStart);
+  document.getElementById('act-week-start').textContent = ws.toLocaleDateString('fr-FR', {day:'numeric', month:'short'});
+}
+
+function renderPipeline() {
+  const data = loadPipeline();
+  const filterTemp = document.getElementById('pipe-filter-temp').value;
+  const showLost = document.getElementById('pipe-show-lost').checked;
+  const cols = { contact: 'pipe-contact', rdv: 'pipe-rdv', proposition: 'pipe-proposition', gagne: 'pipe-gagne', perdu: 'pipe-perdu' };
+  Object.values(cols).forEach(id => { const el = document.getElementById(id); if(el) el.innerHTML = ''; });
+
+  document.getElementById('pipe-lost-col').style.display = showLost ? 'block' : 'none';
+  const board = document.getElementById('pipeline-board');
+  board.style.gridTemplateColumns = showLost ? 'repeat(5, 1fr)' : 'repeat(4, 1fr)';
+
+  const today = todayStr();
+
+  data.forEach((p, i) => {
+    if (p.stade === 'perdu' && !showLost) return;
+    if (filterTemp && p.temperature !== filterTemp && p.stade !== 'perdu') return;
+
+    const col = document.getElementById(cols[p.stade] || 'pipe-contact');
+    if (!col) return;
+    const card = document.createElement('div');
+    card.className = 'pipe-card';
+    const isOverdue = p.dateRelance && p.dateRelance < today && p.stade !== 'gagne' && p.stade !== 'perdu';
+    if (isOverdue) card.style.borderLeft = '3px solid var(--k-warning)';
+    if (p.temperature === 'chaud') card.style.borderLeft = '3px solid var(--k-orange)';
+
+    let meta = [];
+    if (p.taille) meta.push(p.taille + ' sal.');
+    if (p.source) meta.push(p.source);
+    if (p.montant) meta.push(parseInt(p.montant).toLocaleString('fr-FR') + ' €/mois');
+
+    let relanceHtml = '';
+    if (p.dateRelance && p.stade !== 'gagne' && p.stade !== 'perdu') {
+      const rd = new Date(p.dateRelance);
+      const label = rd.toLocaleDateString('fr-FR', {day:'numeric', month:'short'});
+      const cls = isOverdue ? 'color:var(--k-warning); font-weight:500;' : 'color:var(--k-muted);';
+      relanceHtml = '<div style="font-size:10px; margin-top:3px; '+cls+'">'+(isOverdue ? '⚠ Relance en retard · ' : '↻ Relance · ')+label+'</div>';
+    }
+
+    card.innerHTML = `
+      <div class="pipe-card-actions">
+        <button class="pipe-card-btn" title="Modifier" onclick="editProspect(${i})">✎</button>
+        ${p.stade !== 'perdu' ? '<button class="pipe-card-btn" title="Avancer" onclick="moveProspect('+i+', 1)">▶</button>' : ''}
+        ${p.stade !== 'perdu' ? '<button class="pipe-card-btn" title="Pas intéressé" onclick="markLost('+i+')" style="font-size:9px;">✗</button>' : '<button class="pipe-card-btn" title="Réactiver" onclick="reactivateProspect('+i+')">↩</button>'}
+        <button class="pipe-card-btn" title="Supprimer" onclick="deleteProspect(${i})">×</button>
+      </div>
+      <div class="pipe-card-name">${tempDot(p.temperature)}${p.entreprise}</div>
+      <div class="pipe-card-contact">${p.contact} · ${p.fonction}</div>
+      ${meta.length ? '<div style="font-size:10px; color:var(--k-muted2); margin-top:2px;">'+meta.join(' · ')+'</div>' : ''}
+      ${p.enjeu ? '<div style="font-size:10.5px; color:var(--k-info); margin-top:3px;">↳ '+p.enjeu+'</div>' : ''}
+      ${p.notes ? '<div class="pipe-card-notes">'+p.notes+'</div>' : ''}
+      ${relanceHtml}
+      ${p.dernierContact ? '<div style="font-size:9.5px; color:var(--k-muted2); margin-top:2px;">Dernier contact : '+new Date(p.dernierContact).toLocaleDateString('fr-FR',{day:"numeric",month:"short"})+'</div>' : ''}`;
+    col.appendChild(card);
+  });
+
+  renderDashboard();
+}
+
+function addProspect() {
+  document.getElementById('prospect-form').style.display = 'block';
+  document.getElementById('prospect-form-title').textContent = 'Nouveau prospect';
+  document.getElementById('pp-edit-index').value = '-1';
+  ['pp-entreprise','pp-contact','pp-notes','pp-enjeu','pp-montant'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('pp-stade').value = 'contact';
+  document.getElementById('pp-temperature').value = 'froid';
+  document.getElementById('pp-source').value = '';
+  document.getElementById('pp-taille').value = '';
+  document.getElementById('pp-relance').value = '';
+  document.getElementById('pp-dernier-contact').value = todayStr();
+  document.getElementById('pp-entreprise').focus();
+}
+
+function editProspect(index) {
+  const data = loadPipeline();
+  const p = data[index];
+  document.getElementById('prospect-form').style.display = 'block';
+  document.getElementById('prospect-form-title').textContent = 'Modifier — ' + p.entreprise;
+  document.getElementById('pp-edit-index').value = index;
+  document.getElementById('pp-entreprise').value = p.entreprise || '';
+  document.getElementById('pp-contact').value = p.contact || '';
+  document.getElementById('pp-fonction').value = p.fonction || 'DAF';
+  document.getElementById('pp-stade').value = p.stade || 'contact';
+  document.getElementById('pp-source').value = p.source || '';
+  document.getElementById('pp-taille').value = p.taille || '';
+  document.getElementById('pp-temperature').value = p.temperature || 'froid';
+  document.getElementById('pp-montant').value = p.montant || '';
+  document.getElementById('pp-relance').value = p.dateRelance || '';
+  document.getElementById('pp-dernier-contact').value = p.dernierContact || '';
+  document.getElementById('pp-enjeu').value = p.enjeu || '';
+  document.getElementById('pp-notes').value = p.notes || '';
+  document.getElementById('pp-entreprise').focus();
+}
+
+function cancelProspect() {
+  document.getElementById('prospect-form').style.display = 'none';
+}
+
+function saveProspect() {
+  const entreprise = document.getElementById('pp-entreprise').value.trim();
+  if (!entreprise) { document.getElementById('pp-entreprise').focus(); return; }
+
+  const prospect = {
+    entreprise,
+    contact: document.getElementById('pp-contact').value.trim() || '—',
+    fonction: document.getElementById('pp-fonction').value,
+    stade: document.getElementById('pp-stade').value,
+    source: document.getElementById('pp-source').value,
+    taille: document.getElementById('pp-taille').value,
+    temperature: document.getElementById('pp-temperature').value,
+    montant: document.getElementById('pp-montant').value,
+    dateRelance: document.getElementById('pp-relance').value,
+    dernierContact: document.getElementById('pp-dernier-contact').value,
+    enjeu: document.getElementById('pp-enjeu').value.trim(),
+    notes: document.getElementById('pp-notes').value.trim(),
+    createdAt: todayStr()
+  };
+
+  const data = loadPipeline();
+  const editIndex = parseInt(document.getElementById('pp-edit-index').value);
+  if (editIndex >= 0) {
+    prospect.createdAt = data[editIndex].createdAt || todayStr();
+    data[editIndex] = prospect;
+  } else {
+    data.push(prospect);
+    logActivity('contact');
+  }
+  savePipeline(data);
+  renderPipeline();
+  cancelProspect();
+}
+
+function moveProspect(index, dir) {
+  const stages = ['contact', 'rdv', 'proposition', 'gagne'];
+  const data = loadPipeline();
+  const p = data[index];
+  if (p.stade === 'perdu') return;
+  const cur = stages.indexOf(p.stade);
+  const next = cur + dir;
+  if (next >= 0 && next < stages.length) {
+    const oldStade = p.stade;
+    p.stade = stages[next];
+    p.dernierContact = todayStr();
+    if (p.stade === 'rdv' && oldStade === 'contact') logActivity('rdv');
+    savePipeline(data);
+    renderPipeline();
+  }
+}
+
+function markLost(index) {
+  const data = loadPipeline();
+  data[index].stade = 'perdu';
+  data[index].dernierContact = todayStr();
+  savePipeline(data);
+  renderPipeline();
+}
+
+function reactivateProspect(index) {
+  const data = loadPipeline();
+  data[index].stade = 'contact';
+  data[index].dernierContact = todayStr();
+  savePipeline(data);
+  renderPipeline();
+}
+
+function deleteProspect(index) {
+  if (!confirm('Supprimer ce prospect ?')) return;
+  const data = loadPipeline();
+  data.splice(index, 1);
+  savePipeline(data);
+  renderPipeline();
+}
+
+function exportPipeline() {
+  const data = loadPipeline();
+  if (data.length === 0) return;
+  const stageLabels = { contact: 'À contacter', rdv: 'RDV planifié', proposition: 'Proposition envoyée', gagne: 'Gagné', perdu: 'Pas intéressé' };
+  const tempLabels = { froid: 'Froid', tiede: 'Tiède', chaud: 'Chaud' };
+  let lines = ['PIPELINE KAIROS — ' + new Date().toLocaleDateString('fr-FR'), '='.repeat(50), ''];
+
+  const actifs = data.filter(p => p.stade !== 'perdu' && p.stade !== 'gagne');
+  const totalCA = actifs.reduce((s, p) => s + (parseInt(p.montant) || 0), 0);
+  lines.push('Résumé : ' + actifs.length + ' prospect(s) actif(s) · CA potentiel : ' + totalCA.toLocaleString('fr-FR') + ' €/mois');
+  lines.push('');
+
+  ['contact', 'rdv', 'proposition', 'gagne', 'perdu'].forEach(stade => {
+    const items = data.filter(p => p.stade === stade);
+    if (items.length > 0) {
+      lines.push(stageLabels[stade].toUpperCase() + ' (' + items.length + ')');
+      lines.push('-'.repeat(40));
+      items.forEach(p => {
+        lines.push('  ' + (tempLabels[p.temperature] ? '['+tempLabels[p.temperature]+'] ' : '') + p.entreprise + ' — ' + p.contact + ' — ' + p.fonction);
+        if (p.montant) lines.push('    CA : ' + parseInt(p.montant).toLocaleString('fr-FR') + ' €/mois');
+        if (p.enjeu) lines.push('    Enjeu : ' + p.enjeu);
+        if (p.dateRelance) lines.push('    Relance : ' + new Date(p.dateRelance).toLocaleDateString('fr-FR'));
+        if (p.notes) lines.push('    → ' + p.notes);
+      });
+      lines.push('');
+    }
+  });
+
+  // Activity summary
+  const log = loadActivity();
+  const monthStr = getMonthStr(todayStr());
+  const monthContacts = log.filter(l => getMonthStr(l.date) === monthStr && l.type === 'contact').length;
+  const monthRdv = log.filter(l => getMonthStr(l.date) === monthStr && l.type === 'rdv').length;
+  lines.push('ACTIVITÉ DU MOIS');
+  lines.push('-'.repeat(40));
+  lines.push('  Contacts : ' + monthContacts + ' · RDV obtenus : ' + monthRdv);
+
+  document.getElementById('pipeline-export-content').textContent = lines.join('\n');
+  document.getElementById('pipeline-export').classList.add('visible');
+}
+
+// Init
+buildObjections();
+buildLinkedinPosts();
+buildTemplates();
+restoreChecklist();
+renderPipeline();
+updateProgress();
+updateBP();
+</script>
+</body>
+</html>
